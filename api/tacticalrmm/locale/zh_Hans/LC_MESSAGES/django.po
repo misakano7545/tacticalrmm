@@ -58,11 +58,17 @@ msgstr "%(client)s, %(site)s, %(hostname)s - 数据已接收"
 msgid "%(task)s %(state)s"
 msgstr "%(task)s %(state)s"
 
+msgid "CPU Load Check"
+msgstr "CPU 负载检查"
+
 msgid "Data has been received from client %(client)s, site %(site)s, agent %(hostname)s after an interruption in data transmission."
 msgstr "已收到来自客户 %(client)s、站点 %(site)s、代理 %(hostname)s 的数据，数据传输中断后已恢复。"
 
 msgid "Data has not been received from client %(client)s, site %(site)s, agent %(hostname)s within the expected time."
 msgstr "在预期时间内未收到来自客户 %(client)s、站点 %(site)s、代理 %(hostname)s 的数据。"
+
+msgid "Disk Space Check"
+msgstr "磁盘空间检查"
 
 msgid "Email test ok!"
 msgstr "邮件测试成功！"
@@ -79,6 +85,9 @@ msgstr "事件 ID %(event_id)s，来源 %(source)s "
 msgid "Event ID %(event_id)s, source %(source)s, containing string %(message)s "
 msgstr "事件 ID %(event_id)s，来源 %(source)s，包含字符串 %(message)s "
 
+msgid "Event Log Check"
+msgstr "事件日志检查"
+
 msgid "Failed"
 msgstr "失败"
 
@@ -88,8 +97,14 @@ msgstr "无效的令牌头。令牌字符串不应包含无效字符。"
 msgid "Invalid token."
 msgstr "无效的令牌。"
 
+msgid "Memory Check"
+msgstr "内存检查"
+
 msgid "No sms recipients found"
 msgstr "未找到短信收件人"
+
+msgid "Ping Check"
+msgstr "Ping 检查"
 
 msgid "Resolved"
 msgstr "已恢复"
@@ -99,6 +114,12 @@ msgstr "短信测试发送成功！"
 
 msgid "SMTP messaging not configured."
 msgstr "未配置 SMTP 邮件服务。"
+
+msgid "Script Check"
+msgstr "脚本检查"
+
+msgid "Service Check"
+msgstr "服务检查"
 
 msgid "Sms alerting is not setup correctly."
 msgstr "短信告警未正确配置。"

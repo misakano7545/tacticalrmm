@@ -3,6 +3,7 @@ from enum import Enum
 
 from django.conf import settings
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 
 class MeshAgentIdent(Enum):
@@ -287,13 +288,13 @@ class PAAction(models.TextChoices):
 
 
 class CheckType(models.TextChoices):
-    DISK_SPACE = "diskspace", "Disk Space Check"
-    PING = "ping", "Ping Check"
-    CPU_LOAD = "cpuload", "CPU Load Check"
-    MEMORY = "memory", "Memory Check"
-    WINSVC = "winsvc", "Service Check"
-    SCRIPT = "script", "Script Check"
-    EVENT_LOG = "eventlog", "Event Log Check"
+    DISK_SPACE = "diskspace", _("Disk Space Check")
+    PING = "ping", _("Ping Check")
+    CPU_LOAD = "cpuload", _("CPU Load Check")
+    MEMORY = "memory", _("Memory Check")
+    WINSVC = "winsvc", _("Service Check")
+    SCRIPT = "script", _("Script Check")
+    EVENT_LOG = "eventlog", _("Event Log Check")
 
 
 class AuditActionType(models.TextChoices):
