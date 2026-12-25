@@ -12,6 +12,7 @@ from django.db import IntegrityError
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404
 from django.utils import timezone as djangotime
+from django.utils.translation import gettext as _
 from django.views.decorators.csrf import csrf_exempt
 from redis import from_url
 from rest_framework import serializers
@@ -173,7 +174,7 @@ def email_test(request):
     core = get_core_settings()
 
     msg, ok = core.send_mail(
-        subject="Test from Tactical RMM", body="This is a test message", test=True
+        subject=_("Test from Tactical RMM"), body=_("This is a test message"), test=True
     )
     if not ok:
         return notify_error(msg)
@@ -626,7 +627,7 @@ class TwilioSMSTest(APIView):
                 "All fields are required, including at least 1 recipient"
             )
 
-        msg, ok = core.send_sms("TacticalRMM Test SMS", test=True)
+        msg, ok = core.send_sms(_("TacticalRMM Test SMS"), test=True)
         if not ok:
             return notify_error(msg)
 

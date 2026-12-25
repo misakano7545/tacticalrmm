@@ -16,6 +16,7 @@ from django.contrib.postgres.fields import ArrayField
 from django.core.cache import cache
 from django.db import models
 from django.utils import timezone as djangotime
+from django.utils.translation import gettext as _
 from nats.errors import TimeoutError
 from packaging import version as pyver
 from packaging.version import Version as LooseVersion
@@ -764,7 +765,7 @@ class Agent(BaseAuditModel):
         # highest priority one.
         policies = self.get_agent_policies()
 
-        for _, policy in policies.items():
+        for _name, policy in policies.items():
             if policy and policy.active and policy.winupdatepolicy.exists():
                 patch_policy = policy.winupdatepolicy.first()
                 break
@@ -1174,29 +1175,41 @@ class Agent(BaseAuditModel):
 
     def send_outage_email(self) -> None:
         CORE = get_core_settings()
+        ctx = {
+            "client": self.client.name,
+            "site": self.site.name,
+            "hostname": self.hostname,
+        }
 
         CORE.send_mail(
-            f"{self.client.name}, {self.site.name}, {self.hostname} - data overdue",
-            (
-                f"Data has not been received from client {self.client.name}, "
-                f"site {self.site.name}, "
-                f"agent {self.hostname} "
+            _("%(client)s, %(site)s, %(hostname)s - data overdue") % ctx,
+            _(
+                "Data has not been received from client %(client)s, "
+                "site %(site)s, "
+                "agent %(hostname)s "
                 "within the expected time."
-            ),
+            )
+            % ctx,
             alert_template=self.alert_template,
         )
 
     def send_recovery_email(self) -> None:
         CORE = get_core_settings()
+        ctx = {
+            "client": self.client.name,
+            "site": self.site.name,
+            "hostname": self.hostname,
+        }
 
         CORE.send_mail(
-            f"{self.client.name}, {self.site.name}, {self.hostname} - data received",
-            (
-                f"Data has been received from client {self.client.name}, "
-                f"site {self.site.name}, "
-                f"agent {self.hostname} "
+            _("%(client)s, %(site)s, %(hostname)s - data received") % ctx,
+            _(
+                "Data has been received from client %(client)s, "
+                "site %(site)s, "
+                "agent %(hostname)s "
                 "after an interruption in data transmission."
-            ),
+            )
+            % ctx,
             alert_template=self.alert_template,
         )
 
@@ -1204,7 +1217,12 @@ class Agent(BaseAuditModel):
         CORE = get_core_settings()
 
         CORE.send_sms(
-            f"{self.client.name}, {self.site.name}, {self.hostname} - data overdue",
+            _("%(client)s, %(site)s, %(hostname)s - data overdue")
+            % {
+                "client": self.client.name,
+                "site": self.site.name,
+                "hostname": self.hostname,
+            },
             alert_template=self.alert_template,
         )
 
@@ -1212,7 +1230,12 @@ class Agent(BaseAuditModel):
         CORE = get_core_settings()
 
         CORE.send_sms(
-            f"{self.client.name}, {self.site.name}, {self.hostname} - data received",
+            _("%(client)s, %(site)s, %(hostname)s - data received")
+            % {
+                "client": self.client.name,
+                "site": self.site.name,
+                "hostname": self.hostname,
+            },
             alert_template=self.alert_template,
         )
 

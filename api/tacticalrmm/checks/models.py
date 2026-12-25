@@ -6,6 +6,7 @@ from django.core.cache import cache
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.utils import timezone as djangotime
+from django.utils.translation import gettext as _
 
 from core.utils import get_core_settings
 from logs.models import BaseAuditModel
@@ -26,6 +27,15 @@ if TYPE_CHECKING:
     from agents.models import Agent  # pragma: no cover
     from alerts.models import Alert, AlertTemplate  # pragma: no cover
     from automation.models import Policy  # pragma: no cover
+
+
+def thresholds_text(warning: Optional[int], error: Optional[int]) -> str:
+    text = ""
+    if warning:
+        text += _(" Warning Threshold: %(threshold)s%%") % {"threshold": warning}
+    if error:
+        text += _(" Error Threshold: %(threshold)s%%") % {"threshold": error}
+    return text
 
 
 class Check(BaseAuditModel):
@@ -193,21 +203,13 @@ class Check(BaseAuditModel):
     def readable_desc(self):
         display = self.get_check_type_display()  # type: ignore
         if self.check_type == CheckType.DISK_SPACE:
-            text = ""
-            if self.warning_threshold:
-                text += f" Warning Threshold: {self.warning_threshold}%"
-            if self.error_threshold:
-                text += f" Error Threshold: {self.error_threshold}%"
+            text = thresholds_text(self.warning_threshold, self.error_threshold)
 
             return f"{display}: Drive {self.disk} - {text}"
         elif self.check_type == CheckType.PING:
             return f"{display}: {self.name}"
         elif self.check_type in (CheckType.CPU_LOAD, CheckType.MEMORY):
-            text = ""
-            if self.warning_threshold:
-                text += f" Warning Threshold: {self.warning_threshold}%"
-            if self.error_threshold:
-                text += f" Error Threshold: {self.error_threshold}%"
+            text = thresholds_text(self.warning_threshold, self.error_threshold)
 
             return f"{display} - {text}"
         elif self.check_type == CheckType.WINSVC:
@@ -538,16 +540,20 @@ class CheckResult(models.Model):
 
         body: str = ""
         if self.agent:
-            subject = f"{self.agent.client.name}, {self.agent.site.name}, {self.agent.hostname} - {self} Failed"
+            subject = _("%(client)s, %(site)s, %(hostname)s - %(check)s Failed") % {
+                "client": self.agent.client.name,
+                "site": self.agent.site.name,
+                "hostname": self.agent.hostname,
+                "check": self,
+            }
         else:
-            subject = f"{self} Failed"
+            subject = _("%(check)s Failed") % {"check": self}
 
         if self.assigned_check.check_type == CheckType.DISK_SPACE:
-            text = ""
-            if self.assigned_check.warning_threshold:
-                text += f" Warning Threshold: {self.assigned_check.warning_threshold}%"
-            if self.assigned_check.error_threshold:
-                text += f" Error Threshold: {self.assigned_check.error_threshold}%"
+            text = thresholds_text(
+                self.assigned_check.warning_threshold,
+                self.assigned_check.error_threshold,
+            )
 
             try:
                 percent_used = [
@@ -557,48 +563,77 @@ class CheckResult(models.Model):
                 ][0]
                 percent_free = 100 - percent_used
 
-                body = subject + f" - Free: {percent_free}%, {text}"
+                body = subject + _(" - Free: %(percent)s%%, %(text)s") % {
+                    "percent": percent_free,
+                    "text": text,
+                }
             except:
-                body = subject + f" - Disk {self.assigned_check.disk} does not exist"
+                body = subject + _(" - Disk %(disk)s does not exist") % {
+                    "disk": self.assigned_check.disk
+                }
 
         elif self.assigned_check.check_type == CheckType.SCRIPT:
-            body = (
-                subject
-                + f" - Return code: {self.retcode}\nStdout:{self.stdout}\nStderr: {self.stderr}"
-            )
+            body = subject + _(
+                " - Return code: %(retcode)s\nStdout:%(stdout)s\nStderr: %(stderr)s"
+            ) % {
+                "retcode": self.retcode,
+                "stdout": self.stdout,
+                "stderr": self.stderr,
+            }
 
         elif self.assigned_check.check_type == CheckType.PING:
             body = self.more_info
 
         elif self.assigned_check.check_type in (CheckType.CPU_LOAD, CheckType.MEMORY):
-            text = ""
-            if self.assigned_check.warning_threshold:
-                text += f" Warning Threshold: {self.assigned_check.warning_threshold}%"
-            if self.assigned_check.error_threshold:
-                text += f" Error Threshold: {self.assigned_check.error_threshold}%"
+            text = thresholds_text(
+                self.assigned_check.warning_threshold,
+                self.assigned_check.error_threshold,
+            )
 
             avg = int(mean(self.history))
 
             if self.assigned_check.check_type == CheckType.CPU_LOAD:
-                body = subject + f" - Average CPU utilization: {avg}%, {text}"
+                body = subject + _(
+                    " - Average CPU utilization: %(avg)s%%, %(text)s"
+                ) % {
+                    "avg": avg,
+                    "text": text,
+                }
 
             elif self.assigned_check.check_type == CheckType.MEMORY:
-                body = subject + f" - Average memory usage: {avg}%, {text}"
+                body = subject + _(" - Average memory usage: %(avg)s%%, %(text)s") % {
+                    "avg": avg,
+                    "text": text,
+                }
 
         elif self.assigned_check.check_type == CheckType.WINSVC:
-            body = subject + f" - Status: {self.more_info}"
+            body = subject + _(" - Status: %(status)s") % {"status": self.more_info}
 
         elif self.assigned_check.check_type == CheckType.EVENT_LOG:
+            event = {
+                "event_id": self.assigned_check.event_id,
+                "source": self.assigned_check.event_source,
+                "message": self.assigned_check.event_message,
+            }
             if self.assigned_check.event_source and self.assigned_check.event_message:
-                start = f"Event ID {self.assigned_check.event_id}, source {self.assigned_check.event_source}, containing string {self.assigned_check.event_message} "
+                start = (
+                    _(
+                        "Event ID %(event_id)s, source %(source)s, containing string %(message)s "
+                    )
+                    % event
+                )
             elif self.assigned_check.event_source:
-                start = f"Event ID {self.assigned_check.event_id}, source {self.assigned_check.event_source} "
+                start = _("Event ID %(event_id)s, source %(source)s ") % event
             elif self.assigned_check.event_message:
-                start = f"Event ID {self.assigned_check.event_id}, containing string {self.assigned_check.event_message} "
+                start = (
+                    _("Event ID %(event_id)s, containing string %(message)s ") % event
+                )
             else:
-                start = f"Event ID {self.assigned_check.event_id} "
+                start = _("Event ID %(event_id)s ") % event
 
-            body = start + f"was found in the {self.assigned_check.log_name} log\n\n"
+            body = start + _("was found in the %(log)s log\n\n") % {
+                "log": self.assigned_check.log_name
+            }
 
             for i in self.extra_details["log"]:
                 try:
@@ -614,16 +649,20 @@ class CheckResult(models.Model):
         body: str = ""
 
         if self.agent:
-            subject = f"{self.agent.client.name}, {self.agent.site.name}, {self.agent.hostname} - {self} Failed"
+            subject = _("%(client)s, %(site)s, %(hostname)s - %(check)s Failed") % {
+                "client": self.agent.client.name,
+                "site": self.agent.site.name,
+                "hostname": self.agent.hostname,
+                "check": self,
+            }
         else:
-            subject = f"{self} Failed"
+            subject = _("%(check)s Failed") % {"check": self}
 
         if self.assigned_check.check_type == CheckType.DISK_SPACE:
-            text = ""
-            if self.assigned_check.warning_threshold:
-                text += f" Warning Threshold: {self.assigned_check.warning_threshold}%"
-            if self.assigned_check.error_threshold:
-                text += f" Error Threshold: {self.assigned_check.error_threshold}%"
+            text = thresholds_text(
+                self.assigned_check.warning_threshold,
+                self.assigned_check.error_threshold,
+            )
 
             try:
                 percent_used = [
@@ -632,28 +671,42 @@ class CheckResult(models.Model):
                     if d["device"] == self.assigned_check.disk
                 ][0]
                 percent_free = 100 - percent_used
-                body = subject + f" - Free: {percent_free}%, {text}"
+                body = subject + _(" - Free: %(percent)s%%, %(text)s") % {
+                    "percent": percent_free,
+                    "text": text,
+                }
             except:
-                body = subject + f" - Disk {self.assigned_check.disk} does not exist"
+                body = subject + _(" - Disk %(disk)s does not exist") % {
+                    "disk": self.assigned_check.disk
+                }
 
         elif self.assigned_check.check_type == CheckType.SCRIPT:
-            body = subject + f" - Return code: {self.retcode}"
+            body = subject + _(" - Return code: %(retcode)s") % {
+                "retcode": self.retcode
+            }
         elif self.assigned_check.check_type == CheckType.PING:
             body = subject
         elif self.assigned_check.check_type in (CheckType.CPU_LOAD, CheckType.MEMORY):
-            text = ""
-            if self.assigned_check.warning_threshold:
-                text += f" Warning Threshold: {self.assigned_check.warning_threshold}%"
-            if self.assigned_check.error_threshold:
-                text += f" Error Threshold: {self.assigned_check.error_threshold}%"
+            text = thresholds_text(
+                self.assigned_check.warning_threshold,
+                self.assigned_check.error_threshold,
+            )
 
             avg = int(mean(self.history))
             if self.assigned_check.check_type == CheckType.CPU_LOAD:
-                body = subject + f" - Average CPU utilization: {avg}%, {text}"
+                body = subject + _(
+                    " - Average CPU utilization: %(avg)s%%, %(text)s"
+                ) % {
+                    "avg": avg,
+                    "text": text,
+                }
             elif self.assigned_check.check_type == CheckType.MEMORY:
-                body = subject + f" - Average memory usage: {avg}%, {text}"
+                body = subject + _(" - Average memory usage: %(avg)s%%, %(text)s") % {
+                    "avg": avg,
+                    "text": text,
+                }
         elif self.assigned_check.check_type == CheckType.WINSVC:
-            body = subject + f" - Status: {self.more_info}"
+            body = subject + _(" - Status: %(status)s") % {"status": self.more_info}
         elif self.assigned_check.check_type == CheckType.EVENT_LOG:
             body = subject
 
@@ -662,15 +715,32 @@ class CheckResult(models.Model):
     def send_resolved_email(self):
         CORE = get_core_settings()
 
-        subject = f"{self.agent.client.name}, {self.agent.site.name}, {self.agent.hostname} - {self} Resolved"
-        body = f"{self.agent.client.name}, {self.agent.site.name}, {self.agent.hostname} - {self} is now back to normal"
+        subject = _("%(client)s, %(site)s, %(hostname)s - %(check)s Resolved") % {
+            "client": self.agent.client.name,
+            "site": self.agent.site.name,
+            "hostname": self.agent.hostname,
+            "check": self,
+        }
+        body = _(
+            "%(client)s, %(site)s, %(hostname)s - %(check)s is now back to normal"
+        ) % {
+            "client": self.agent.client.name,
+            "site": self.agent.site.name,
+            "hostname": self.agent.hostname,
+            "check": self,
+        }
 
         CORE.send_mail(subject, body, alert_template=self.agent.alert_template)
 
     def send_resolved_sms(self):
         CORE = get_core_settings()
 
-        subject = f"{self.agent.client.name}, {self.agent.site.name}, {self.agent.hostname} - {self} Resolved"
+        subject = _("%(client)s, %(site)s, %(hostname)s - %(check)s Resolved") % {
+            "client": self.agent.client.name,
+            "site": self.agent.site.name,
+            "hostname": self.agent.hostname,
+            "check": self,
+        }
         CORE.send_sms(subject, alert_template=self.agent.alert_template)
 
 

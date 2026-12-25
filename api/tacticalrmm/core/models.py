@@ -13,6 +13,7 @@ from django.contrib.postgres.fields import ArrayField
 from django.core.cache import cache
 from django.core.exceptions import ValidationError
 from django.db import models
+from django.utils.translation import gettext as _
 from twilio.base.exceptions import TwilioRestException
 from twilio.rest import Client as TwClient
 
@@ -292,10 +293,10 @@ class CoreSettings(BaseAuditModel):
         test: bool = False,
     ) -> tuple[str, bool]:
         if test and not self.email_is_configured:
-            return "There needs to be at least one email recipient configured", False
+            return _("There needs to be at least one email recipient configured"), False
         # return since email must be configured to continue
         elif not self.email_is_configured:
-            return "SMTP messaging not configured.", False
+            return _("SMTP messaging not configured."), False
 
         # override email from if alert_template is passed and is set
         if alert_template and alert_template.email_from:
@@ -311,7 +312,7 @@ class CoreSettings(BaseAuditModel):
         elif self.email_alert_recipients:
             email_recipients = ", ".join(self.email_alert_recipients)
         else:
-            return "There needs to be at least one email recipient configured", False
+            return _("There needs to be at least one email recipient configured"), False
 
         try:
             msg = EmailMessage()
@@ -405,7 +406,7 @@ class CoreSettings(BaseAuditModel):
                 return str(e), False
 
         if test:
-            return "Email test ok!", True
+            return _("Email test ok!"), True
 
         return "ok", True
 
@@ -416,7 +417,7 @@ class CoreSettings(BaseAuditModel):
         test: bool = False,
     ) -> tuple[str, bool]:
         if not self.sms_is_configured:
-            return "Sms alerting is not setup correctly.", False
+            return _("Sms alerting is not setup correctly."), False
 
         # override email recipients if alert_template is passed and is set
         if alert_template and alert_template.text_recipients:
@@ -424,7 +425,7 @@ class CoreSettings(BaseAuditModel):
         elif self.sms_alert_recipients:
             text_recipients = cast(List[str], self.sms_alert_recipients)
         else:
-            return "No sms recipients found", False
+            return _("No sms recipients found"), False
 
         tw_client = TwClient(self.twilio_account_sid, self.twilio_auth_token)
         for num in text_recipients:
@@ -436,7 +437,7 @@ class CoreSettings(BaseAuditModel):
                     return str(e), False
 
         if test:
-            return "SMS Test sent successfully!", True
+            return _("SMS Test sent successfully!"), True
 
         return "ok", True
 

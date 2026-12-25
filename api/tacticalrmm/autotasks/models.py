@@ -13,6 +13,7 @@ from django.db.models.fields import DateTimeField
 from django.db.models.fields.json import JSONField
 from django.db.utils import DatabaseError
 from django.utils import timezone as djangotime
+from django.utils.translation import gettext as _
 
 from core.utils import get_core_settings
 from logs.models import BaseAuditModel
@@ -563,15 +564,8 @@ class TaskResult(models.Model):
         CORE = get_core_settings()
 
         # Format of Email sent when Task has email alert
-        if self.agent:
-            subject = f"{self.agent.client.name}, {self.agent.site.name}, {self.agent.hostname} - {self} Failed"
-        else:
-            subject = f"{self} Failed"
-
-        body = (
-            subject
-            + f" - Return code: {self.retcode}\nStdout:{self.stdout}\nStderr: {self.stderr}"
-        )
+        subject = self.alert_subject(_("Failed"))
+        body = subject + self.result_text()
 
         CORE.send_mail(subject, body, self.agent.alert_template)
 
@@ -579,34 +573,40 @@ class TaskResult(models.Model):
         CORE = get_core_settings()
 
         # Format of SMS sent when Task has SMS alert
-        if self.agent:
-            subject = f"{self.agent.client.name}, {self.agent.site.name}, {self.agent.hostname} - {self} Failed"
-        else:
-            subject = f"{self} Failed"
-
-        body = (
-            subject
-            + f" - Return code: {self.retcode}\nStdout:{self.stdout}\nStderr: {self.stderr}"
-        )
+        body = self.alert_subject(_("Failed")) + self.result_text()
 
         CORE.send_sms(body, alert_template=self.agent.alert_template)
 
     def send_resolved_email(self):
         CORE = get_core_settings()
 
-        subject = f"{self.agent.client.name}, {self.agent.site.name}, {self.agent.hostname} - {self} Resolved"
-        body = (
-            subject
-            + f" - Return code: {self.retcode}\nStdout:{self.stdout}\nStderr: {self.stderr}"
-        )
+        subject = self.alert_subject(_("Resolved"))
+        body = subject + self.result_text()
 
         CORE.send_mail(subject, body, alert_template=self.agent.alert_template)
 
     def send_resolved_sms(self):
         CORE = get_core_settings()
-        subject = f"{self.agent.client.name}, {self.agent.site.name}, {self.agent.hostname} - {self} Resolved"
-        body = (
-            subject
-            + f" - Return code: {self.retcode}\nStdout:{self.stdout}\nStderr: {self.stderr}"
-        )
+        subject = self.alert_subject(_("Resolved"))
+        body = subject + self.result_text()
         CORE.send_sms(body, alert_template=self.agent.alert_template)
+
+    def alert_subject(self, state: str) -> str:
+        if self.agent:
+            return _("%(client)s, %(site)s, %(hostname)s - %(task)s %(state)s") % {
+                "client": self.agent.client.name,
+                "site": self.agent.site.name,
+                "hostname": self.agent.hostname,
+                "task": self,
+                "state": state,
+            }
+        return _("%(task)s %(state)s") % {"task": self, "state": state}
+
+    def result_text(self) -> str:
+        return _(
+            " - Return code: %(retcode)s\nStdout:%(stdout)s\nStderr: %(stderr)s"
+        ) % {
+            "retcode": self.retcode,
+            "stdout": self.stdout,
+            "stderr": self.stderr,
+        }

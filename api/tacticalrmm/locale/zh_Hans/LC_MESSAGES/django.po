@@ -1,0 +1,125 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: tacticalrmm 1.6.1\n\n"
+"Language: zh_Hans\n\n"
+"MIME-Version: 1.0\n\n"
+"Content-Type: text/plain; charset=UTF-8\n\n"
+"Content-Transfer-Encoding: 8bit\n\n"
+"Plural-Forms: nplurals=1; plural=0;\n\n"
+
+msgid " - Average CPU utilization: %(avg)s%%, %(text)s"
+msgstr " - 平均 CPU 使用率：%(avg)s%%，%(text)s"
+
+msgid " - Average memory usage: %(avg)s%%, %(text)s"
+msgstr " - 平均内存使用率：%(avg)s%%，%(text)s"
+
+msgid " - Disk %(disk)s does not exist"
+msgstr " - 磁盘 %(disk)s 不存在"
+
+msgid " - Free: %(percent)s%%, %(text)s"
+msgstr " - 可用空间：%(percent)s%%，%(text)s"
+
+msgid " - Return code: %(retcode)s"
+msgstr " - 返回码：%(retcode)s"
+
+msgid " - Return code: %(retcode)s\nStdout:%(stdout)s\nStderr: %(stderr)s"
+msgstr " - 返回码：%(retcode)s\n标准输出：%(stdout)s\n标准错误：%(stderr)s"
+
+msgid " - Status: %(status)s"
+msgstr " - 状态：%(status)s"
+
+msgid " Error Threshold: %(threshold)s%%"
+msgstr " 错误阈值：%(threshold)s%%"
+
+msgid " Warning Threshold: %(threshold)s%%"
+msgstr " 警告阈值：%(threshold)s%%"
+
+msgid "%(check)s Failed"
+msgstr "%(check)s 失败"
+
+msgid "%(client)s, %(site)s, %(hostname)s - %(check)s Failed"
+msgstr "%(client)s, %(site)s, %(hostname)s - %(check)s 失败"
+
+msgid "%(client)s, %(site)s, %(hostname)s - %(check)s Resolved"
+msgstr "%(client)s, %(site)s, %(hostname)s - %(check)s 已恢复"
+
+msgid "%(client)s, %(site)s, %(hostname)s - %(check)s is now back to normal"
+msgstr "%(client)s, %(site)s, %(hostname)s - %(check)s 现已恢复正常"
+
+msgid "%(client)s, %(site)s, %(hostname)s - %(task)s %(state)s"
+msgstr "%(client)s, %(site)s, %(hostname)s - %(task)s %(state)s"
+
+msgid "%(client)s, %(site)s, %(hostname)s - data overdue"
+msgstr "%(client)s, %(site)s, %(hostname)s - 数据逾期"
+
+msgid "%(client)s, %(site)s, %(hostname)s - data received"
+msgstr "%(client)s, %(site)s, %(hostname)s - 数据已接收"
+
+msgid "%(task)s %(state)s"
+msgstr "%(task)s %(state)s"
+
+msgid "Data has been received from client %(client)s, site %(site)s, agent %(hostname)s after an interruption in data transmission."
+msgstr "已收到来自客户 %(client)s、站点 %(site)s、代理 %(hostname)s 的数据，数据传输中断后已恢复。"
+
+msgid "Data has not been received from client %(client)s, site %(site)s, agent %(hostname)s within the expected time."
+msgstr "在预期时间内未收到来自客户 %(client)s、站点 %(site)s、代理 %(hostname)s 的数据。"
+
+msgid "Email test ok!"
+msgstr "邮件测试成功！"
+
+msgid "Event ID %(event_id)s "
+msgstr "事件 ID %(event_id)s "
+
+msgid "Event ID %(event_id)s, containing string %(message)s "
+msgstr "事件 ID %(event_id)s，包含字符串 %(message)s "
+
+msgid "Event ID %(event_id)s, source %(source)s "
+msgstr "事件 ID %(event_id)s，来源 %(source)s "
+
+msgid "Event ID %(event_id)s, source %(source)s, containing string %(message)s "
+msgstr "事件 ID %(event_id)s，来源 %(source)s，包含字符串 %(message)s "
+
+msgid "Failed"
+msgstr "失败"
+
+msgid "Invalid token header. Token string should not contain invalid characters."
+msgstr "无效的令牌头。令牌字符串不应包含无效字符。"
+
+msgid "Invalid token."
+msgstr "无效的令牌。"
+
+msgid "No sms recipients found"
+msgstr "未找到短信收件人"
+
+msgid "Resolved"
+msgstr "已恢复"
+
+msgid "SMS Test sent successfully!"
+msgstr "短信测试发送成功！"
+
+msgid "SMTP messaging not configured."
+msgstr "未配置 SMTP 邮件服务。"
+
+msgid "Sms alerting is not setup correctly."
+msgstr "短信告警未正确配置。"
+
+msgid "TacticalRMM Test SMS"
+msgstr "TacticalRMM 测试短信"
+
+msgid "Test from Tactical RMM"
+msgstr "来自 Tactical RMM 的测试"
+
+msgid "The token has expired."
+msgstr "令牌已过期。"
+
+msgid "There needs to be at least one email recipient configured"
+msgstr "至少需要配置一个邮件收件人"
+
+msgid "This is a test message"
+msgstr "这是一条测试消息"
+
+msgid "User inactive or deleted."
+msgstr "用户未激活或已删除。"
+
+msgid "was found in the %(log)s log\n\n"
+msgstr "在 %(log)s 日志中找到\n\n"
