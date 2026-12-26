@@ -56,6 +56,26 @@ Demo database resets every hour. A lot of features are disabled for obvious reas
 
 ### Refer to the [documentation](https://docs.tacticalrmm.com)
 
+This fork installs the same way; `install.sh`, `update.sh` and `restore.sh` already point at
+`misakano7545/tacticalrmm` (branch `develop`) and pull the web UI from
+`misakano7545/tacticalrmm-web` releases:
+
+```bash
+wget https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/install.sh
+chmod +x install.sh && ./install.sh
+```
+
+The web UI release is tagged with Shanghai time, `v2026.M.D.HHMM` (month/day/hour unpadded,
+minute two digits). Set `WEB_VERSION` in `api/tacticalrmm/tacticalrmm/settings.py` to the same
+number without the `v` before tagging — `get_webtar_url` and the frontend image build both build
+the release URL from it:
+
+```bash
+VERSION=$(TZ=Asia/Shanghai date +%Y.%-m.%-d.%-H%M)
+[ "$(TZ=UTC date +%H)" = "$(TZ=Asia/Shanghai date +%H)" ] && VERSION=$(date -u -d '+8 hours' +%Y.%-m.%-d.%-H%M)
+git tag "v$VERSION" && git push origin "v$VERSION"   # in tacticalrmm-web
+```
+
 ## Languages / 多语言
 
 The web UI and the backend alert text support English (`en-US`) and Simplified Chinese (`zh-CN` / `zh-hans`).
@@ -118,6 +138,21 @@ Tactical RMM 是一个基于 Django 和 Vue 开发的远程监控与管理（RMM
 ## 安装 / 备份 / 还原 / 使用
 
 ### 请参阅[官方文档](https://docs.tacticalrmm.com)
+
+本 fork 安装步骤相同，`install.sh` / `update.sh` / `restore.sh` 已经指向 `misakano7545/tacticalrmm`（`develop` 分支），前端 tar 取自 `misakano7545/tacticalrmm-web` 的 Release：
+
+```bash
+wget https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/install.sh
+chmod +x install.sh && ./install.sh
+```
+
+前端版本号用上海时间 `v2026.M.D.HHMM`（月、日、时不补零，分两位）。打 tag 前把 `api/tacticalrmm/tacticalrmm/settings.py` 的 `WEB_VERSION` 改成同一个号（不带 `v`），`get_webtar_url` 和 frontend 镜像都按它拼 Release 地址：
+
+```bash
+VERSION=$(TZ=Asia/Shanghai date +%Y.%-m.%-d.%-H%M)
+[ "$(TZ=UTC date +%H)" = "$(TZ=Asia/Shanghai date +%H)" ] && VERSION=$(date -u -d '+8 hours' +%Y.%-m.%-d.%-H%M)
+git tag "v$VERSION" && git push origin "v$VERSION"   # 在 tacticalrmm-web 仓库
+```
 
 ## 多语言
 
