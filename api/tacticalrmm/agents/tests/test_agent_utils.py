@@ -3,7 +3,7 @@ from unittest.mock import MagicMock, patch
 from uuid import uuid4
 
 from django.conf import settings
-from django.test import SimpleTestCase
+from django.test import SimpleTestCase, override_settings
 
 from agents.utils import (
     collect_file_transfer_paths,
@@ -63,6 +63,10 @@ class TestAgentUtils(TacticalTestCase):
         self.setup_coresettings()
         self.setup_base_instance()
 
+    @override_settings(
+        AGENT_DOWNLOAD_URL="https://github.com/amidaware/rmmagent/releases/download/v{ver}/"
+        "tacticalagent-v{ver}-{plat}-{goarch}.exe"
+    )
     def test_get_agent_url(self):
         ver = settings.LATEST_AGENT_VER
 

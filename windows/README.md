@@ -33,6 +33,7 @@ meshcentral\          npm install meshcentral 1.3.1 + archiver + otplib + pg
 nginx\nginx-1.28.0    nginx for Windows
 certs\                fullchain.pem / privkey.pem
 www\rmm\dist          frontend (tacticalrmm-web release tarball)
+www\agents            agent exe built from rmmagent, served at /agent-exe/ (AGENT_DOWNLOAD_URL)
 venv                  Python 3.12 virtualenv (requirements.txt)
 logs, pids            runtime files
 ```

@@ -40,6 +40,10 @@ APP_VER = "0.0.204"
 
 # https://github.com/amidaware/rmmagent
 LATEST_AGENT_VER = "2.12.0"
+AGENT_DOWNLOAD_URL = (
+    "https://github.com/amidaware/rmmagent/releases/download/v{ver}/"
+    "tacticalagent-v{ver}-{plat}-{goarch}.exe"
+)
 
 MESH_VER = "1.3.1"
 

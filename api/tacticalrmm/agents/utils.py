@@ -41,7 +41,7 @@ def get_agent_url(*, goarch: str, plat: str, token: str = "") -> str:
         }
         return settings.AGENTS_URL + urllib.parse.urlencode(params)
 
-    return f"https://github.com/amidaware/rmmagent/releases/download/v{ver}/tacticalagent-v{ver}-{plat}-{goarch}.exe"
+    return settings.AGENT_DOWNLOAD_URL.format(ver=ver, plat=plat, goarch=goarch)
 
 
 def generate_linux_install(

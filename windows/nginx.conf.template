@@ -46,6 +46,11 @@ http {
             add_header "Access-Control-Allow-Origin" "https://@APP_HOST@";
         }
 
+        # locally built agent binaries
+        location /agent-exe/ {
+            alias @ROOT@/www/agents/;
+        }
+
         location /private/ {
             internal;
             alias @REPO@/api/tacticalrmm/tacticalrmm/private/;

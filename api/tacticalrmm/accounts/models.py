@@ -19,7 +19,8 @@ class User(AbstractUser, BaseAuditModel):
     is_active = models.BooleanField(default=True)
     block_dashboard_login = models.BooleanField(default=False)
     totp_key = models.CharField(max_length=50, null=True, blank=True)
-    dark_mode = models.BooleanField(default=True)
+    # null means follow the OS colour scheme
+    dark_mode = models.BooleanField(null=True, blank=True, default=None)
     show_community_scripts = models.BooleanField(default=True)
     agent_dblclick_action: "AgentDblClick" = models.CharField(
         max_length=50, choices=AgentDblClick.choices, default=AgentDblClick.EDIT_AGENT
