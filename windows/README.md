@@ -58,7 +58,8 @@ DLL search path for every process that uses the venv.
 7. In `api\tacticalrmm`: `manage.py migrate`, `generate_json_schemas`, `collectstatic --no-input`,
    `initial_db_setup`, `load_chocos`, `load_community_scripts` (needs the community-scripts repo in
    `SCRIPTS_DIR`), `create_natsapi_conf`, `create_installer_user`, `createsuperuser`,
-   `generate_totp` + `generate_barcode <code> <user> <frontend host>`, then start the stack once and
+   `generate_totp` + `generate_barcode <code> <user> <frontend host>` (optional: leave
+   `totp_key` empty and the user signs in with just username and password), then start the stack once and
    run `initial_mesh_setup`.
 8. Frontend: extract the `trmm-web-v*.tar.gz` release into `D:\tactical\www\rmm` and write
    `dist\env-config.js` with `window._env_ = {PROD_URL: "https://<api host>"};`.

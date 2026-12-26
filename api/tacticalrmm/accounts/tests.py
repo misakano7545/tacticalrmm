@@ -53,6 +53,15 @@ class TestAccounts(TacticalTestCase):
     def test_login_view(self, mock_verify):
         url = "/v2/login/"
 
+        # no totp_key: username and password are enough
+        data = {"username": "bob", "password": "hunter2"}
+        r = self.client.post(url, data, format="json")
+        self.assertEqual(r.status_code, 200)
+        self.assertIn("token", r.data.keys())
+
+        self.bob.totp_key = "AB5RI6YPFTZAS52G"
+        self.bob.save()
+
         mock_verify.return_value = True
         data = {"username": "bob", "password": "hunter2", "twofactor": "123456"}
         r = self.client.post(url, data, format="json")

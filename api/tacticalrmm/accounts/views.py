@@ -111,15 +111,18 @@ class LoginViewV2(KnoxLoginView):
         if user.is_sso_user:
             return notify_error("Bad credentials")
 
-        token = request.data["twofactor"]
-        totp = pyotp.TOTP(user.totp_key)
+        if not user.totp_key:
+            valid = True
+        else:
+            token = request.data.get("twofactor", "")
+            totp = pyotp.TOTP(user.totp_key)
 
-        if settings.DEBUG and token == "sekret":
-            valid = True
-        elif getattr(settings, "DEMO", False):
-            valid = True
-        elif totp.verify(token, valid_window=10):
-            valid = True
+            if settings.DEBUG and token == "sekret":
+                valid = True
+            elif getattr(settings, "DEMO", False):
+                valid = True
+            elif totp.verify(token, valid_window=10):
+                valid = True
 
         if valid:
             login(request, user)

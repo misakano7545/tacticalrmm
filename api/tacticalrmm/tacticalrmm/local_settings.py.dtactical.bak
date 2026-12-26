@@ -1,0 +1,42 @@
+# Native Windows deployment settings (this file is gitignored)
+
+SECRET_KEY = "ClonyBsMHjehI19TpJk5kD2SiZsCXPGYMPwQrohQNmLXWdAfNuyva3OjPGjYwG7j6fWx5hrizr2v0FmL"
+
+DEBUG = False
+
+DOCKER_BUILD = False
+
+CERT_FILE = r"D:\tactical\certs\fullchain.pem"
+KEY_FILE = r"D:\tactical\certs\privkey.pem"
+
+LOG_DIR = r"D:\tactical\logs"
+EXE_DIR = r"D:\tactical\exe"
+SCRIPTS_DIR = r"D:\tactical\community-scripts"
+REPORTING_ASSETS_BASE_PATH = r"D:\tactical\reporting\assets"
+
+ALLOWED_HOSTS = ["api.localhost", "127.0.0.1", "localhost"]
+
+ADMIN_URL = "Bup39uhY0WEgI5SdvdjtwGv4EjQGGY6VMdkrcUpbxCOfL7w6Gnafev7yvbsaI6il9BU3FX/"
+
+CORS_ORIGIN_WHITELIST = ["https://rmm.localhost"]
+
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": "tacticalrmm",
+        "USER": "trmm",
+        "PASSWORD": "trmm_pass_2026",
+        "HOST": "127.0.0.1",
+        "PORT": "5432",
+    }
+}
+
+MESH_USERNAME = "meshadmin"
+MESH_SITE = "https://mesh.localhost"
+MESH_TOKEN_KEY = "541e92ce4d22ec05261198433cdabc3b8172fa44299d909b0d2eacd6fbf3349ce75ef96d24688dbd67987f936bb2a7ff85d190292b70bf7d183e1a823e35f889754c9c8c1511db95b30bcfbc04a956d9"
+
+REDIS_HOST = "127.0.0.1"
+
+NATS_SERVER_BIN = r"D:\tactical\bin\nats-server.exe"
+
+ADMIN_ENABLED = False
