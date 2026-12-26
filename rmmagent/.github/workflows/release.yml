@@ -1,0 +1,42 @@
+name: Release agent installers
+
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "C:\Program Files (x86)\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup -y --no-progress
+          }
+
+      - name: Build installers
+        shell: pwsh
+        run: |
+          $ver = $env:GITHUB_REF_NAME -replace '^v', ''
+          foreach ($arch in 'amd64', '386') {
+            $env:CGO_ENABLED = '0'
+            $env:GOOS = 'windows'
+            $env:GOARCH = $arch
+            go build -ldflags '-s -w' -o tacticalrmm.exe .
+            & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /O. "/Ftacticalagent-v$ver-windows-$arch" build\setup.iss
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: tacticalagent-v*.exe
