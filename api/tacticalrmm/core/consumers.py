@@ -1,15 +1,19 @@
 import asyncio
-import fcntl
 import os
-import pty
 import select
 import signal
 import struct
 import subprocess
-import termios
 import threading
 import uuid
 from contextlib import suppress
+
+try:  # pty is POSIX only, the web terminal is disabled on Windows
+    import fcntl
+    import pty
+    import termios
+except ImportError:
+    fcntl = pty = termios = None  # type: ignore
 
 from channels.db import database_sync_to_async
 from channels.generic.websocket import AsyncJsonWebsocketConsumer, JsonWebsocketConsumer
@@ -129,6 +133,7 @@ class TerminalConsumer(JsonWebsocketConsumer):
     connected = False
 
     def run_command(self):
+        assert pty is not None
         master_fd, slave_fd = pty.openpty()
 
         self.fd = master_fd
@@ -182,7 +187,8 @@ class TerminalConsumer(JsonWebsocketConsumer):
             self.close(4401)
             return
 
-        if self.child_pid is not None:
+        if pty is None or self.child_pid is not None:
+            self.close(4401)
             return
 
         self.connected = True
@@ -211,6 +217,7 @@ class TerminalConsumer(JsonWebsocketConsumer):
             )
 
     def resize(self, row, col, xpix=0, ypix=0):
+        assert fcntl is not None and termios is not None
         winsize = struct.pack("HHHH", row, col, xpix, ypix)
         fcntl.ioctl(self.fd, termios.TIOCSWINSZ, winsize)
 

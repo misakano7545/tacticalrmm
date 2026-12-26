@@ -295,7 +295,12 @@ def reload_nats() -> None:
     if not settings.DOCKER_BUILD:
         time.sleep(0.5)
         subprocess.run(
-            ["/usr/local/bin/nats-server", "-signal", "reload"], capture_output=True
+            [
+                getattr(settings, "NATS_SERVER_BIN", "/usr/local/bin/nats-server"),
+                "-signal",
+                "reload",
+            ],
+            capture_output=True,
         )
 
 

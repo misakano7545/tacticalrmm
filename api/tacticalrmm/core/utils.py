@@ -3,6 +3,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import tempfile
 import time
 import urllib.parse
@@ -227,6 +228,8 @@ async def remove_mesh_agent(uri: str, mesh_node_id: str) -> None:
 
 
 def sysd_svc_is_running(svc: str) -> bool:
+    if sys.platform != "linux":
+        return False
     cmd = ["systemctl", "is-active", "--quiet", svc]
     r = subprocess.run(cmd, capture_output=True)
     return not r.returncode

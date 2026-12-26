@@ -8,6 +8,12 @@ from tacticalrmm.util_settings import get_backend_url, get_root_domain, get_webd
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+if sys.platform == "win32":
+    # WeasyPrint loads the GTK3 runtime DLLs; Python 3.8+ ignores PATH for DLL deps
+    _gtk_bin = os.environ.get("GTK_BIN")
+    if _gtk_bin and os.path.isdir(_gtk_bin):
+        os.add_dll_directory(_gtk_bin)
+
 SCRIPTS_DIR = "/opt/trmm-community-scripts"
 
 DOCKER_BUILD = False

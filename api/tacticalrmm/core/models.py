@@ -1,5 +1,6 @@
 import smtplib
 import ssl
+import sys
 import traceback
 from contextlib import suppress
 from email.headerregistry import Address
@@ -264,6 +265,7 @@ class CoreSettings(BaseAuditModel):
             getattr(settings, "HOSTED", False)
             or getattr(settings, "TRMM_DISABLE_SERVER_SCRIPTS", False)
             or getattr(settings, "DEMO", False)
+            or sys.platform == "win32"
         ):
             return False
 
@@ -275,6 +277,7 @@ class CoreSettings(BaseAuditModel):
             getattr(settings, "HOSTED", False)
             or getattr(settings, "TRMM_DISABLE_WEB_TERMINAL", False)
             or getattr(settings, "DEMO", False)
+            or sys.platform == "win32"
         ):
             return False
 

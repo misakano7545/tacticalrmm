@@ -12,6 +12,8 @@ def get_webdomain(url: str) -> str:
 def get_root_domain(subdomain) -> str:
     no_fetch_extract = tldextract.TLDExtract(suffix_list_urls=())
     extracted = no_fetch_extract(subdomain)
+    if not extracted.suffix:  # single label host such as *.localhost
+        return extracted.domain
     return f"{extracted.domain}.{extracted.suffix}"
 
 
