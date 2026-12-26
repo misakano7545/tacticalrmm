@@ -1,9 +1,10 @@
-# Paths below assume TRMM_ROOT=D:\tactical and the repo at D:\dev\tacticalrmm.
-# Adjust them (and the server_names) to your host before use.
+# nginx template for the native Windows stack; services.ps1 renders it into <TRMM_ROOT>\nginx\nginx-1.28.0\conf\nginx.conf, replacing:
+#   @ROOT@  TRMM_ROOT (forward slashes)   @REPO@  TRMM_REPO
+#   @API_HOST@ @APP_HOST@ @MESH_HOST@  TRMM_API_HOST / TRMM_APP_HOST / TRMM_MESH_HOST
 worker_processes  1;
 
-error_log  D:/tactical/logs/nginx-error.log;
-pid        D:/tactical/nginx/nginx.pid;
+error_log  @ROOT@/logs/nginx-error.log;
+pid        @ROOT@/nginx/nginx.pid;
 
 events {
     worker_connections  1024;
@@ -16,7 +17,7 @@ http {
     keepalive_timeout  65;
     client_max_body_size 300M;
 
-    access_log  D:/tactical/logs/nginx-access.log;
+    access_log  @ROOT@/logs/nginx-access.log;
 
     map $http_user_agent $ignore_ua {
         "~python-requests.*" 0;
@@ -27,34 +28,34 @@ http {
     # backend api
     server {
         listen 443 ssl;
-        server_name api.localhost;
+        server_name @API_HOST@;
 
-        ssl_certificate     D:/tactical/certs/fullchain.pem;
-        ssl_certificate_key D:/tactical/certs/privkey.pem;
+        ssl_certificate     @ROOT@/certs/fullchain.pem;
+        ssl_certificate_key @ROOT@/certs/privkey.pem;
         ssl_protocols TLSv1.2 TLSv1.3;
         ssl_prefer_server_ciphers on;
         ssl_ciphers EECDH+AESGCM:EDH+AESGCM;
         ssl_ecdh_curve secp384r1;
         add_header X-Content-Type-Options nosniff;
 
-        access_log D:/tactical/logs/api-access.log combined if=$ignore_ua;
-        error_log  D:/tactical/logs/api-error.log;
+        access_log @ROOT@/logs/api-access.log combined if=$ignore_ua;
+        error_log  @ROOT@/logs/api-error.log;
 
         location /static/ {
-            alias D:/dev/tacticalrmm/api/tacticalrmm/static/;
-            add_header "Access-Control-Allow-Origin" "https://rmm.localhost";
+            alias @REPO@/api/tacticalrmm/static/;
+            add_header "Access-Control-Allow-Origin" "https://@APP_HOST@";
         }
 
         location /private/ {
             internal;
-            alias D:/dev/tacticalrmm/api/tacticalrmm/tacticalrmm/private/;
-            add_header "Access-Control-Allow-Origin" "https://rmm.localhost";
+            alias @REPO@/api/tacticalrmm/tacticalrmm/private/;
+            add_header "Access-Control-Allow-Origin" "https://@APP_HOST@";
         }
 
         location /assets/ {
             internal;
-            alias D:/tactical/reporting/assets/;
-            add_header "Access-Control-Allow-Origin" "https://rmm.localhost";
+            alias @ROOT@/reporting/assets/;
+            add_header "Access-Control-Allow-Origin" "https://@APP_HOST@";
         }
 
         location ~ ^/ws/ {
@@ -94,22 +95,22 @@ http {
     # frontend
     server {
         listen 443 ssl;
-        server_name rmm.localhost;
+        server_name @APP_HOST@;
         charset utf-8;
 
-        ssl_certificate     D:/tactical/certs/fullchain.pem;
-        ssl_certificate_key D:/tactical/certs/privkey.pem;
+        ssl_certificate     @ROOT@/certs/fullchain.pem;
+        ssl_certificate_key @ROOT@/certs/privkey.pem;
         ssl_protocols TLSv1.2 TLSv1.3;
         ssl_prefer_server_ciphers on;
         ssl_ciphers EECDH+AESGCM:EDH+AESGCM;
         ssl_ecdh_curve secp384r1;
         add_header X-Content-Type-Options nosniff;
 
-        access_log D:/tactical/logs/frontend-access.log;
-        error_log  D:/tactical/logs/frontend-error.log;
+        access_log @ROOT@/logs/frontend-access.log;
+        error_log  @ROOT@/logs/frontend-error.log;
 
         location / {
-            root D:/tactical/www/rmm/dist;
+            root @ROOT@/www/rmm/dist;
             try_files $uri $uri/ /index.html;
             add_header Cache-Control "no-store, no-cache, must-revalidate";
             add_header Pragma "no-cache";
@@ -119,12 +120,12 @@ http {
     # meshcentral
     server {
         listen 443 ssl;
-        server_name mesh.localhost;
+        server_name @MESH_HOST@;
         proxy_send_timeout 330s;
         proxy_read_timeout 330s;
 
-        ssl_certificate     D:/tactical/certs/fullchain.pem;
-        ssl_certificate_key D:/tactical/certs/privkey.pem;
+        ssl_certificate     @ROOT@/certs/fullchain.pem;
+        ssl_certificate_key @ROOT@/certs/privkey.pem;
         ssl_protocols TLSv1.2 TLSv1.3;
         ssl_prefer_server_ciphers on;
         ssl_ciphers EECDH+AESGCM:EDH+AESGCM;
@@ -146,7 +147,7 @@ http {
     # http -> https
     server {
         listen 80;
-        server_name api.localhost rmm.localhost mesh.localhost;
+        server_name @API_HOST@ @APP_HOST@ @MESH_HOST@;
         return 301 https://$host$request_uri;
     }
 }

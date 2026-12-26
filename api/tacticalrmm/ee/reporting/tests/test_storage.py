@@ -4,6 +4,7 @@ This file is subject to the EE License Agreement.
 For details, see: https://license.tacticalrmm.com/ee
 """
 
+import os
 from pathlib import Path
 
 import pytest
@@ -237,8 +238,8 @@ def test_move_file_with_file_conflict(tmp_path: Path) -> None:
 
     new_path = storage.move(source="temp/file", destination="dest")
 
-    assert new_path != "dest/file"
-    assert new_path.startswith("dest/file_")
+    assert new_path != os.path.join("dest", "file")
+    assert new_path.startswith(os.path.join("dest", "file_"))
 
 
 def test_move_folder_with_name_conflict(tmp_path: Path) -> None:

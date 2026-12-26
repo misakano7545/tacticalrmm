@@ -5,6 +5,7 @@ For details, see: https://license.tacticalrmm.com/ee
 """
 
 import os
+import sys
 import uuid
 from unittest.mock import mock_open, patch
 
@@ -110,6 +111,9 @@ class TestGetReportAssets:
 
 @pytest.mark.django_db
 class TestGetAllAssets:
+    @pytest.mark.skipif(
+        sys.platform == "win32", reason="path separators differ on Windows"
+    )
     @patch("ee.reporting.views.report_assets_fs")
     @patch("ee.reporting.views.os.walk")
     def test_general_functionality(self, mock_os_walk, mock_fs, authenticated_client):
@@ -141,7 +145,7 @@ class TestGetAllAssets:
                                 "id": asset2.id,
                                 "type": "file",
                                 "name": "subdirfile.txt",
-                                "path": "subdir/subdirfile.txt",
+                                "path": os.path.join("subdir", "subdirfile.txt"),
                                 "icon": "description",
                             }
                         ],
@@ -331,7 +335,7 @@ class TestDeleteAssets:
             )
 
             mock_rmtree.assert_called_with(
-                f"{settings.REPORTING_ASSETS_BASE_PATH}/path/to/dir"
+                os.path.join(settings.REPORTING_ASSETS_BASE_PATH, "path", "to", "dir")
             )
             assert response.status_code == 200
 

@@ -67,6 +67,20 @@ function Get-Status([string]$name) {
     return "stopped  $name"
 }
 
+function Render-Nginx {
+    $tpl = Join-Path $PSScriptRoot "nginx.conf.template"
+    $vars = @{
+        "@ROOT@"      = ($Root -replace '\\', '/')
+        "@REPO@"      = ($Repo -replace '\\', '/')
+        "@API_HOST@"  = $(if ($env:TRMM_API_HOST) { $env:TRMM_API_HOST } else { "api.localhost" })
+        "@APP_HOST@"  = $(if ($env:TRMM_APP_HOST) { $env:TRMM_APP_HOST } else { "rmm.localhost" })
+        "@MESH_HOST@" = $(if ($env:TRMM_MESH_HOST) { $env:TRMM_MESH_HOST } else { "mesh.localhost" })
+    }
+    $conf = Get-Content $tpl -Raw
+    foreach ($k in $vars.Keys) { $conf = $conf.Replace($k, $vars[$k]) }
+    Set-Content -Path (Join-Path $Nginx "conf\nginx.conf") -Value $conf -NoNewline -Encoding Ascii
+}
+
 $Daemons = @(
     @{ Name = "redis";       File = (Join-Path $Root "redis\redis-server.exe"); Args = @("--port", "6379", "--bind", "127.0.0.1", "--dir", (Join-Path $Root "data")); Dir = $Root },
     @{ Name = "nats";        File = (Join-Path $Root "bin\nats-server.exe");    Args = @("-c", (Join-Path $Api "nats-rmm.conf")); Dir = $Root },
@@ -82,6 +96,7 @@ $PgData = Join-Path $Root "data\pg"
 
 switch ($Action) {
     "start" {
+        Render-Nginx
         # pg_ctl detaches postgres; Start-Process keeps it out of this console
         Start-Process -FilePath $PgCtl -ArgumentList @("-D", $PgData, "-l", (Join-Path $Logs "postgres.log"), "start") -WindowStyle Hidden `
             -RedirectStandardOutput (Join-Path $Logs "pg_ctl.out.log") -RedirectStandardError (Join-Path $Logs "pg_ctl.err.log")
@@ -95,6 +110,7 @@ switch ($Action) {
         Write-Host "started  nginx"
     }
     "stop" {
+        Render-Nginx
         Start-Process -FilePath (Join-Path $Nginx "nginx.exe") -ArgumentList @("-s", "quit", "-p", "$Nginx\") -WorkingDirectory $Nginx -WindowStyle Hidden -Wait
         Write-Host "stopped  nginx"
         foreach ($d in ($Daemons | Sort-Object { $_.Name } -Descending)) {

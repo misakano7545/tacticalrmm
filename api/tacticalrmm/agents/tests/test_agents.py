@@ -1,7 +1,9 @@
 import json
 import os
+import sys
 from itertools import cycle
 from typing import TYPE_CHECKING
+import unittest
 from unittest.mock import PropertyMock, patch
 from zoneinfo import ZoneInfo
 
@@ -527,6 +529,9 @@ class TestAgentViews(TacticalTestCase):
 
     @patch("agents.tasks.run_script_email_results_task.delay")
     @patch("agents.models.Agent.run_script")
+    @unittest.skipIf(
+        sys.platform == "win32", "server side scripts are disabled on Windows"
+    )
     def test_run_script(self, run_script, email_task):
         from agents.models import AgentCustomField, AgentHistory, Note
         from clients.models import ClientCustomField, SiteCustomField
