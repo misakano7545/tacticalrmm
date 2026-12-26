@@ -2,7 +2,7 @@
 
 **English** | [简体中文](#简体中文)
 
-![CI Tests](https://github.com/amidaware/tacticalrmm/actions/workflows/ci-tests.yml/badge.svg?branch=develop)
+![CI Tests](https://github.com/misakano7545/tacticalrmm/actions/workflows/ci-tests.yml/badge.svg?branch=develop)
 [![codecov](https://codecov.io/gh/amidaware/tacticalrmm/branch/develop/graph/badge.svg?token=8ACUPVPTH6)](https://codecov.io/gh/amidaware/tacticalrmm)
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/python/black)
 
@@ -60,7 +60,7 @@ Demo database resets every hour. A lot of features are disabled for obvious reas
 
 The web UI and the backend alert text support English (`en-US`) and Simplified Chinese (`zh-CN` / `zh-hans`).
 
-- **Web UI**: pick the language from the translate button in the toolbar or on the login page. The choice is stored in the browser's `localStorage` under `locale`. Strings are translated with [vue-i18n](https://vue-i18n.intlify.dev/) in the [tacticalrmm-web](https://github.com/amidaware/tacticalrmm-web) repo; English source strings are the keys, `src/i18n/locales/zh-CN.json` holds the Chinese ones, so an untranslated string simply falls back to English.
+- **Web UI**: pick the language from the translate button in the toolbar or on the login page. The choice is stored in the browser's `localStorage` under `locale`. Strings are translated with [vue-i18n](https://vue-i18n.intlify.dev/) in the [tacticalrmm-web](https://github.com/misakano7545/tacticalrmm-web) repo; English source strings are the keys, `src/i18n/locales/zh-CN.json` holds the Chinese ones, so an untranslated string simply falls back to English.
 - **Backend**: Django i18n is enabled (`USE_I18N`, `LANGUAGES`, `LocaleMiddleware`). The language is picked per request from `?lang=`, the session, then `Accept-Language`. Alert emails/SMS and API messages are wrapped in `gettext`; translations live in `api/tacticalrmm/locale/zh_Hans/LC_MESSAGES/django.po`, compiled to `django.mo`.
 
 ---
@@ -123,5 +123,5 @@ Tactical RMM 是一个基于 Django 和 Vue 开发的远程监控与管理（RMM
 
 Web 界面与后端告警文案支持英文（`en-US`）和简体中文（`zh-CN` / `zh-hans`）。
 
-- **Web 界面**：在工具栏或登录页的翻译按钮中选择语言，选择结果保存在浏览器的 `localStorage`（键名 `locale`）。文案翻译在 [tacticalrmm-web](https://github.com/amidaware/tacticalrmm-web) 仓库中用 [vue-i18n](https://vue-i18n.intlify.dev/) 实现：英文原文即 key，中文词条在 `src/i18n/locales/zh-CN.json`，未翻译的条目自动回退为英文。
+- **Web 界面**：在工具栏或登录页的翻译按钮中选择语言，选择结果保存在浏览器的 `localStorage`（键名 `locale`）。文案翻译在 [tacticalrmm-web](https://github.com/misakano7545/tacticalrmm-web) 仓库中用 [vue-i18n](https://vue-i18n.intlify.dev/) 实现：英文原文即 key，中文词条在 `src/i18n/locales/zh-CN.json`，未翻译的条目自动回退为英文。
 - **后端**：已启用 Django i18n（`USE_I18N`、`LANGUAGES`、`LocaleMiddleware`），语言按请求依次取 `?lang=`、session、`Accept-Language`。告警邮件/短信与 API 提示文案使用 `gettext` 包裹，翻译文件位于 `api/tacticalrmm/locale/zh_Hans/LC_MESSAGES/django.po`，编译产物为同目录下的 `django.mo`。

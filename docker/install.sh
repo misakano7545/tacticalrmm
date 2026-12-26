@@ -7,8 +7,8 @@ temp="/tmp/tactical"
 
 args="$*"
 version="latest"
-branch="master"
-repo="amidaware"
+branch="develop"
+repo="misakano7545"
 
 branchRegex=" --branch ([^ ]+)"
 if [[ " ${args}" =~ ${branchRegex} ]]; then

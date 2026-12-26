@@ -150,8 +150,8 @@ FIRST_ARG="$1"
 
 # defaults
 DOCKER_REPO="tacticalrmm/"
-REPO="amidaware"
-BRANCH="master"
+REPO="misakano7545"
+BRANCH="develop"
 VERSION="latest"
 
 # file locations
