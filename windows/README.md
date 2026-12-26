@@ -62,9 +62,13 @@ DLL search path for every process that uses the venv.
    run `initial_mesh_setup`.
 8. Frontend: extract the `trmm-web-v*.tar.gz` release into `D:\tactical\www\rmm` and write
    `dist\env-config.js` with `window._env_ = {PROD_URL: "https://<api host>"};`.
-9. nginx: copy `windows\nginx.conf` to `nginx\nginx-1.28.0\conf\nginx.conf` and adjust the
-   `D:/tactical` and repo paths plus the `server_name`s (it proxies `api` and `/ws/` to
-   `127.0.0.1:8383`, `/natsws` to `127.0.0.1:9235`, `mesh` to `127.0.0.1:4430`).
+9. nginx: `services.ps1` renders `windows\nginx.conf.template` into
+   `nginx\nginx-1.28.0\conf\nginx.conf` from `TRMM_ROOT`, `TRMM_REPO` and `TRMM_API_HOST` /
+   `TRMM_APP_HOST` / `TRMM_MESH_HOST` (defaults `api.localhost` / `rmm.localhost` /
+   `mesh.localhost`), so nothing needs editing by hand.
+10. `api\tacticalrmm\nats-rmm.conf` (gitignored): set the TRMM user's `password` to
+   `SECRET_KEY` — `nats-api` authenticates to NATS as user `tacticalrmm` with that key, and the
+   repo's placeholder (`sekret`) gives `Authorization Violation` on start.
 
 ## Run
 

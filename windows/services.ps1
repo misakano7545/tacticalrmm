@@ -38,6 +38,13 @@ $Nginx = Join-Path $Root "nginx\nginx-1.28.0"
 New-Item -ItemType Directory -Force -Path $Logs, $Pids | Out-Null
 
 function Start-Daemon([string]$name, [string]$file, [string[]]$argList, [string]$workdir) {
+    if (Test-Path (Join-Path $Pids "$name.pid")) {
+        $old = Get-Content (Join-Path $Pids "$name.pid")
+        if (Get-Process -Id $old -ErrorAction SilentlyContinue) {
+            Write-Host "running  $name (pid $old)"
+            return
+        }
+    }
     Start-Process -FilePath $file -ArgumentList $argList -WorkingDirectory $workdir -WindowStyle Hidden -PassThru `
         -RedirectStandardOutput (Join-Path $Logs "$name.out.log") `
         -RedirectStandardError (Join-Path $Logs "$name.err.log") | ForEach-Object {
