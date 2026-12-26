@@ -1,3 +1,4 @@
+import tempfile
 from unittest.mock import mock_open, patch
 
 import requests
@@ -62,6 +63,7 @@ class TestUtils(TacticalTestCase):
         ALLOWED_HOSTS=["api.example.com"],
         SECRET_KEY="sekret",
         DOCKER_BUILD=True,
+        BASE_DIR=tempfile.mkdtemp(),
     )
     @patch("subprocess.run")
     def test_reload_nats_docker(self, mock_subprocess):
@@ -70,7 +72,10 @@ class TestUtils(TacticalTestCase):
         mock_subprocess.assert_not_called()
 
     @override_settings(
-        ALLOWED_HOSTS=["api.example.com"], SECRET_KEY="sekret", DOCKER_BUILD=False
+        ALLOWED_HOSTS=["api.example.com"],
+        SECRET_KEY="sekret",
+        DOCKER_BUILD=False,
+        BASE_DIR=tempfile.mkdtemp(),
     )
     @patch("subprocess.run")
     def test_reload_nats(self, mock_subprocess):
