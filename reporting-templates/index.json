@@ -1,258 +1,258 @@
 [
   {
     "name": "Agent List_By Client (csv)",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Agent%20List_By%20Client%20%28csv%29.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Agent%20List_By%20Client%20%28csv%29.json"
   },
   {
     "name": "Agent List_By Client (md) v1.3",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Agent%20List_By%20Client%20%28md%29%20v1.3.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Agent%20List_By%20Client%20%28md%29%20v1.3.json"
   },
   {
     "name": "Agent List_By Client (pdf)",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Agent%20List_By%20Client%20%28pdf%29.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Agent%20List_By%20Client%20%28pdf%29.json"
   },
   {
     "name": "Agent List_By Client with Specs (pdf) v1.6",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Agent%20List_By%20Client%20with%20Specs%20%28pdf%29%20v1.6.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Agent%20List_By%20Client%20with%20Specs%20%28pdf%29%20v1.6.json"
   },
   {
     "name": "Agent Specs (md)",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Agent%20Specs%20%28md%29.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Agent%20Specs%20%28md%29.json"
   },
   {
     "name": "Agent TRMM Install date_descending v1.6",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Agent%20TRMM%20Install%20date_descending%20v1.6.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Agent%20TRMM%20Install%20date_descending%20v1.6.json"
   },
   {
     "name": "Agent Uptime_By Client (html) v1.5",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Agent%20Uptime_By%20Client%20%28html%29%20v1.5.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Agent%20Uptime_By%20Client%20%28html%29%20v1.5.json"
   },
   {
     "name": "Agent_ListClientThenSite (csv) v1.1",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Agent_ListClientThenSite%20%28csv%29%20v1.1.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Agent_ListClientThenSite%20%28csv%29%20v1.1.json"
   },
   {
     "name": "Agent_ListClientThenSite-alt (csv)",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Agent_ListClientThenSite-alt%20%28csv%29.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Agent_ListClientThenSite-alt%20%28csv%29.json"
   },
   {
     "name": "Agents_Filtered by RAM (csv)",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Agents_Filtered%20by%20RAM%20%28csv%29.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Agents_Filtered%20by%20RAM%20%28csv%29.json"
   },
   {
     "name": "Agents_Filtered by RAM (md)",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Agents_Filtered%20by%20RAM%20%28md%29.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Agents_Filtered%20by%20RAM%20%28md%29.json"
   },
   {
     "name": "Agents_Pending Reboot (md) v1.2",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Agents_Pending%20Reboot%20%28md%29%20v1.2.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Agents_Pending%20Reboot%20%28md%29%20v1.2.json"
   },
   {
     "name": "Alerts - Interactive Dashboard (html) v1.6",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Alerts%20-%20Interactive%20Dashboard%20%28html%29%20v1.6.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Alerts%20-%20Interactive%20Dashboard%20%28html%29%20v1.6.json"
   },
   {
     "name": "All Fields - Agent Data Fields (csv) v1.1",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/All%20Fields%20-%20Agent%20Data%20Fields%20%28csv%29%20v1.1.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/All%20Fields%20-%20Agent%20Data%20Fields%20%28csv%29%20v1.1.json"
   },
   {
     "name": "All Fields - Agent Data Fields v1.1",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/All%20Fields%20-%20Agent%20Data%20Fields%20v1.1.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/All%20Fields%20-%20Agent%20Data%20Fields%20v1.1.json"
   },
   {
     "name": "All Fields - Agent History",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/All%20Fields%20-%20Agent%20History.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/All%20Fields%20-%20Agent%20History.json"
   },
   {
     "name": "All Fields - Agent History (csv)",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/All%20Fields%20-%20Agent%20History%20%28csv%29.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/All%20Fields%20-%20Agent%20History%20%28csv%29.json"
   },
   {
     "name": "All Fields - Alerts",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/All%20Fields%20-%20Alerts.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/All%20Fields%20-%20Alerts.json"
   },
   {
     "name": "All Fields - Alerts (csv)",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/All%20Fields%20-%20Alerts%20%28csv%29.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/All%20Fields%20-%20Alerts%20%28csv%29.json"
   },
   {
     "name": "All Fields - Audit Log",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/All%20Fields%20-%20Audit%20Log.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/All%20Fields%20-%20Audit%20Log.json"
   },
   {
     "name": "All Fields - Audit Log (csv) v1.1",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/All%20Fields%20-%20Audit%20Log%20%28csv%29%20v1.1.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/All%20Fields%20-%20Audit%20Log%20%28csv%29%20v1.1.json"
   },
   {
     "name": "All Fields - Automated Tasks",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/All%20Fields%20-%20Automated%20Tasks.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/All%20Fields%20-%20Automated%20Tasks.json"
   },
   {
     "name": "All Fields - Check Result",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/All%20Fields%20-%20Check%20Result.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/All%20Fields%20-%20Check%20Result.json"
   },
   {
     "name": "All Fields - Checks",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/All%20Fields%20-%20Checks.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/All%20Fields%20-%20Checks.json"
   },
   {
     "name": "All Fields - Clients",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/All%20Fields%20-%20Clients.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/All%20Fields%20-%20Clients.json"
   },
   {
     "name": "All Fields - Custom Fields",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/All%20Fields%20-%20Custom%20Fields.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/All%20Fields%20-%20Custom%20Fields.json"
   },
   {
     "name": "All Fields - Global Store",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/All%20Fields%20-%20Global%20Store.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/All%20Fields%20-%20Global%20Store.json"
   },
   {
     "name": "All Fields - Policies",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/All%20Fields%20-%20Policies.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/All%20Fields%20-%20Policies.json"
   },
   {
     "name": "All Fields - Sites",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/All%20Fields%20-%20Sites.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/All%20Fields%20-%20Sites.json"
   },
   {
     "name": "All Fields - Task Result",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/All%20Fields%20-%20Task%20Result.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/All%20Fields%20-%20Task%20Result.json"
   },
   {
     "name": "All Fields - Windows Update Policies",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/All%20Fields%20-%20Windows%20Update%20Policies.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/All%20Fields%20-%20Windows%20Update%20Policies.json"
   },
   {
     "name": "All Fields - Windows Updates",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/All%20Fields%20-%20Windows%20Updates.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/All%20Fields%20-%20Windows%20Updates.json"
   },
   {
     "name": "Antivirus Report v1.6",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Antivirus%20Report%20v1.6.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Antivirus%20Report%20v1.6.json"
   },
   {
     "name": "Antivirus Report_by Client (csv)",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Antivirus%20Report_by%20Client%20%28csv%29.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Antivirus%20Report_by%20Client%20%28csv%29.json"
   },
   {
     "name": "Antivirus Report_by Client v1.6",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Antivirus%20Report_by%20Client%20v1.6.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Antivirus%20Report_by%20Client%20v1.6.json"
   },
   {
     "name": "Audit Logs (csv)",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Audit%20Logs%20%28csv%29.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Audit%20Logs%20%28csv%29.json"
   },
   {
     "name": "Bitlocker Custom Field (csv)",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Bitlocker%20Custom%20Field%20%28csv%29.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Bitlocker%20Custom%20Field%20%28csv%29.json"
   },
   {
     "name": "Comprehensive Report HTML v1.3",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Comprehensive%20Report%20HTML%20v1.3.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Comprehensive%20Report%20HTML%20v1.3.json"
   },
   {
     "name": "Comprehensive Report_by Client (html) v1.12",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Comprehensive%20Report_by%20Client%20%28html%29%20v1.12.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Comprehensive%20Report_by%20Client%20%28html%29%20v1.12.json"
   },
   {
     "name": "Custom Fields Example1 (md)",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Custom%20Fields%20Example1%20%28md%29.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Custom%20Fields%20Example1%20%28md%29.json"
   },
   {
     "name": "Custom Fields Example2",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Custom%20Fields%20Example2.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Custom%20Fields%20Example2.json"
   },
   {
     "name": "Device Inventory Report - Advanced DataTables v1.9",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Device%20Inventory%20Report%20-%20Advanced%20DataTables%20v1.9.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Device%20Inventory%20Report%20-%20Advanced%20DataTables%20v1.9.json"
   },
   {
     "name": "Machine Specs (csv) v1.1",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Machine%20Specs%20%28csv%29%20v1.1.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Machine%20Specs%20%28csv%29%20v1.1.json"
   },
   {
     "name": "NOC Dashboard v1.31",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/NOC%20Dashboard%20v1.31.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/NOC%20Dashboard%20v1.31.json"
   },
   {
     "name": "OS Operating Systems Report v1.8",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/OS%20Operating%20Systems%20Report%20v1.8.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/OS%20Operating%20Systems%20Report%20v1.8.json"
   },
   {
     "name": "Pending Reboot_By Agent (csv)",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Pending%20Reboot_By%20Agent%20%28csv%29.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Pending%20Reboot_By%20Agent%20%28csv%29.json"
   },
   {
     "name": "Software Inventory_By Software Name",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Software%20Inventory_By%20Software%20Name.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Software%20Inventory_By%20Software%20Name.json"
   },
   {
     "name": "Software List_By Agent (csv) v1.1",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Software%20List_By%20Agent%20%28csv%29%20v1.1.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Software%20List_By%20Agent%20%28csv%29%20v1.1.json"
   },
   {
     "name": "Software Report - Advanced DataTables_By Client (html) v1.2",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Software%20Report%20-%20Advanced%20DataTables_By%20Client%20%28html%29%20v1.2.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Software%20Report%20-%20Advanced%20DataTables_By%20Client%20%28html%29%20v1.2.json"
   },
   {
     "name": "Software Report Full_By Agent (csv) v1.1",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Software%20Report%20Full_By%20Agent%20%28csv%29%20v1.1.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Software%20Report%20Full_By%20Agent%20%28csv%29%20v1.1.json"
   },
   {
     "name": "Software Report Full_By Agent (md)",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Software%20Report%20Full_By%20Agent%20%28md%29.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Software%20Report%20Full_By%20Agent%20%28md%29.json"
   },
   {
     "name": "Software Report Full_By Client (csv) v1.1",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Software%20Report%20Full_By%20Client%20%28csv%29%20v1.1.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Software%20Report%20Full_By%20Client%20%28csv%29%20v1.1.json"
   },
   {
     "name": "Software Report Full_By Client (md)",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Software%20Report%20Full_By%20Client%20%28md%29.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Software%20Report%20Full_By%20Client%20%28md%29.json"
   },
   {
     "name": "Software Report Starts With_By Agent (md)",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Software%20Report%20Starts%20With_By%20Agent%20%28md%29.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Software%20Report%20Starts%20With_By%20Agent%20%28md%29.json"
   },
   {
     "name": "Software Report_By Agent (md)",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Software%20Report_By%20Agent%20%28md%29.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Software%20Report_By%20Agent%20%28md%29.json"
   },
   {
     "name": "WIP-Dashboard Demo",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/WIP-Dashboard%20Demo.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/WIP-Dashboard%20Demo.json"
   },
   {
     "name": "Windows 11 Compatible List_By Client (csv)",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Windows%2011%20Compatible%20List_By%20Client%20%28csv%29.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Windows%2011%20Compatible%20List_By%20Client%20%28csv%29.json"
   },
   {
     "name": "Windows 11 Compatible List_By Client (html) v1.9",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Windows%2011%20Compatible%20List_By%20Client%20%28html%29%20v1.9.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Windows%2011%20Compatible%20List_By%20Client%20%28html%29%20v1.9.json"
   },
   {
     "name": "Windows Updates Not Installed_By Client (csv)",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Windows%20Updates%20Not%20Installed_By%20Client%20%28csv%29.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Windows%20Updates%20Not%20Installed_By%20Client%20%28csv%29.json"
   },
   {
     "name": "Windows Updates Not Installed_By Client (md)",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Windows%20Updates%20Not%20Installed_By%20Client%20%28md%29.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Windows%20Updates%20Not%20Installed_By%20Client%20%28md%29.json"
   },
   {
     "name": "Windows Updates_By Device (csv)",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Windows%20Updates_By%20Device%20%28csv%29.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Windows%20Updates_By%20Device%20%28csv%29.json"
   },
   {
     "name": "Windows Updates_By Site (csv)",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Windows%20Updates_By%20Site%20%28csv%29.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Windows%20Updates_By%20Site%20%28csv%29.json"
   },
   {
     "name": "Windows Updates_By Site w-sort (csv)",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Windows%20Updates_By%20Site%20w-sort%20%28csv%29.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Windows%20Updates_By%20Site%20w-sort%20%28csv%29.json"
   },
   {
     "name": "Windows Updates_Last Install Date (csv)",
-    "download_url": "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/templates/Windows%20Updates_Last%20Install%20Date%20%28csv%29.json"
+    "download_url": "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/templates/Windows%20Updates_Last%20Install%20Date%20%28csv%29.json"
   }
 ]

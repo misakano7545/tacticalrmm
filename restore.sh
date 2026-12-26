@@ -12,7 +12,7 @@ BLUE='\033[0;34m'
 RED='\033[0;31m'
 NC='\033[0m'
 
-SCRIPTS_DIR='/opt/trmm-community-scripts'
+SCRIPTS_DIR='/rmm/community-scripts'
 PYTHON_VER='3.12.13'
 SETTINGS_FILE='/rmm/api/tacticalrmm/tacticalrmm/settings.py'
 local_settings='/rmm/api/tacticalrmm/tacticalrmm/local_settings.py'
@@ -439,13 +439,6 @@ git config user.email "admin@example.com"
 git config user.name "Bob"
 git checkout develop
 
-sudo mkdir -p ${SCRIPTS_DIR}
-sudo chown ${USER}:${USER} ${SCRIPTS_DIR}
-git clone https://github.com/misakano7545/community-scripts.git ${SCRIPTS_DIR}/
-cd ${SCRIPTS_DIR}
-git config user.email "admin@example.com"
-git config user.name "Bob"
-git checkout main
 
 print_green 'Restoring NATS'
 

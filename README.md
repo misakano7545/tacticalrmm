@@ -52,6 +52,23 @@ Demo database resets every hour. A lot of features are disabled for obvious reas
 - Fully Customizable [Reporting](https://docs.tacticalrmm.com/ee/reporting/reporting_overview/) Module
 - [Single Sign-On](https://docs.tacticalrmm.com/ee/sso/sso/) (SSO)
 
+## Repository layout
+
+This fork is a monorepo — the server, web UI, agent and everything they download live here:
+
+| Path | What |
+|---|---|
+| `api/`, `natsapi/`, `docker/`, `ansible/`, `windows/`, `install.sh` … | RMM server |
+| `web/` | Vue web UI (`tacticalrmm-web`) |
+| `rmmagent/` | Go agent (`rmmagent`) |
+| `meshctrl/` | Python meshctrl library |
+| `taskmaster/`, `trmm-shared/` | Go modules used by the agent and nats-api |
+| `community-scripts/` | built-in script library |
+| `reporting-templates/` | shared report templates |
+
+Tags: `v2026.M.D.HHMM` (Shanghai time) builds and releases the web tarball; `agent-v<ver>`
+builds and releases the Windows agent installers.
+
 ## Installation / Backup / Restore / Usage
 
 ### Refer to the [documentation](https://docs.tacticalrmm.com)
@@ -134,6 +151,22 @@ Tactical RMM 是一个基于 Django 和 Vue 开发的远程监控与管理（RMM
 - Windows [代码签名](https://docs.tacticalrmm.com/code_signing/)代理
 - 完全可定制的[报表](https://docs.tacticalrmm.com/ee/reporting/reporting_overview/)模块
 - [单点登录](https://docs.tacticalrmm.com/ee/sso/sso/)（SSO）
+
+## 仓库结构
+
+本 fork 是单仓库：服务端、Web 界面、代理以及它们下载的内容都在这里：
+
+| 路径 | 内容 |
+|---|---|
+| `api/`、`natsapi/`、`docker/`、`ansible/`、`windows/`、`install.sh` … | RMM 服务端 |
+| `web/` | Vue Web 界面（tacticalrmm-web） |
+| `rmmagent/` | Go 代理（rmmagent） |
+| `meshctrl/` | Python meshctrl 库 |
+| `taskmaster/`、`trmm-shared/` | 代理与 nats-api 共用的 Go 模块 |
+| `community-scripts/` | 内置脚本库 |
+| `reporting-templates/` | 共享报表模板 |
+
+标签：`v2026.M.D.HHMM`（上海时间）构建并发布前端 tar；`agent-v<ver>` 构建并发布 Windows 代理安装器。
 
 ## 安装 / 备份 / 还原 / 使用
 

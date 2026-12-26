@@ -9,7 +9,7 @@ RED='\033[0;31m'
 NC='\033[0m'
 THIS_SCRIPT=$(readlink -f "$0")
 
-SCRIPTS_DIR='/opt/trmm-community-scripts'
+SCRIPTS_DIR='/rmm/community-scripts'
 PYTHON_VER='3.12.13'
 SETTINGS_FILE='/rmm/api/tacticalrmm/tacticalrmm/settings.py'
 local_settings='/rmm/api/tacticalrmm/tacticalrmm/local_settings.py'
@@ -544,25 +544,6 @@ git checkout develop
 git reset --hard FETCH_HEAD
 git clean -df
 git pull
-
-# update from community-scripts repo
-if [[ ! -d ${SCRIPTS_DIR} ]]; then
-  sudo mkdir -p ${SCRIPTS_DIR}
-  sudo chown ${USER}:${USER} ${SCRIPTS_DIR}
-  git clone https://github.com/misakano7545/community-scripts.git ${SCRIPTS_DIR}/
-  cd ${SCRIPTS_DIR}
-  git config user.email "admin@example.com"
-  git config user.name "Bob"
-else
-  cd ${SCRIPTS_DIR}
-  git config user.email "admin@example.com"
-  git config user.name "Bob"
-  git fetch
-  git checkout main
-  git reset --hard FETCH_HEAD
-  git clean -df
-  git pull
-fi
 
 SETUPTOOLS_VER=$(grep "^SETUPTOOLS_VER" "$SETTINGS_FILE" | awk -F'[= "]' '{print $5}')
 WHEEL_VER=$(grep "^WHEEL_VER" "$SETTINGS_FILE" | awk -F'[= "]' '{print $5}')

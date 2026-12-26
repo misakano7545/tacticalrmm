@@ -1,24 +1,34 @@
-name: Run tests
+name: Agent tests
 
 on:
   push:
-    branches:
-      - "*"
+    branches: ["*"]
+    paths:
+      - "rmmagent/**"
+      - "taskmaster/**"
+      - "trmm-shared/**"
+      - ".github/workflows/agent-ci.yml"
   pull_request:
-    branches:
-      - "*"
+    branches: ["*"]
+    paths:
+      - "rmmagent/**"
+      - "taskmaster/**"
+      - "trmm-shared/**"
 
 jobs:
   build:
     runs-on: ubuntu-latest
     name: Run tests
+    defaults:
+      run:
+        working-directory: rmmagent
 
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-go@v5
         with:
-          go-version: '1.20.13'
+          go-version-file: rmmagent/go.mod
 
       - name: Ensure linux agent compiles
         run: |
@@ -26,14 +36,14 @@ jobs:
           for i in ${ARCHS}; do
             env CGO_ENABLED=0 GOOS=linux GOARCH=${i} go build -ldflags "-s -w"
           done
-      
+
       - name: Ensure windows agent compiles
         run: |
           ARCHS='amd64 386'
           for i in ${ARCHS}; do
             env CGO_ENABLED=0 GOOS=windows GOARCH=${i} go build -ldflags "-s -w"
           done
-      
+
       - name: Ensure mac agent compiles
         run: |
           ARCHS='amd64 arm64'

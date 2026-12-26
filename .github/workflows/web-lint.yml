@@ -1,13 +1,22 @@
-name: Frontend Linting and Formatting
+name: Web lint
+
 on:
   push:
     branches: [develop]
+    paths:
+      - "web/**"
+      - ".github/workflows/web-lint.yml"
   pull_request:
     branches: [develop]
+    paths:
+      - "web/**"
 
 jobs:
   lint:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
     steps:
       - uses: actions/checkout@v4
 

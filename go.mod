@@ -22,4 +22,4 @@ require (
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
 
-replace github.com/wh1te909/trmm-shared => github.com/misakano7545/trmm-shared v0.0.0-20220227075846-f9f757361139
+replace github.com/wh1te909/trmm-shared => ./trmm-shared

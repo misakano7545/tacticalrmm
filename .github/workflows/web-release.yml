@@ -5,12 +5,16 @@ on:
     tags:
       - "v*.*.*"
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
     name: Build web
-    permissions:
-      contents: write
+    defaults:
+      run:
+        working-directory: web
 
     steps:
       - uses: actions/checkout@v4
@@ -33,4 +37,4 @@ jobs:
       - name: Release
         uses: softprops/action-gh-release@v2
         with:
-          files: trmm-web-${{github.ref_name}}.tar.gz
+          files: web/trmm-web-${{github.ref_name}}.tar.gz

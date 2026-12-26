@@ -14,7 +14,7 @@ if sys.platform == "win32":
     if _gtk_bin and os.path.isdir(_gtk_bin):
         os.add_dll_directory(_gtk_bin)
 
-SCRIPTS_DIR = "/opt/trmm-community-scripts"
+SCRIPTS_DIR = "/rmm/community-scripts"
 
 DOCKER_BUILD = False
 
@@ -41,7 +41,7 @@ APP_VER = "0.0.204"
 # https://github.com/misakano7545/rmmagent
 LATEST_AGENT_VER = "2.12.0"
 AGENT_DOWNLOAD_URL = (
-    "https://github.com/misakano7545/rmmagent/releases/download/v{ver}/"
+    "https://github.com/misakano7545/tacticalrmm/releases/download/agent-v{ver}/"
     "tacticalagent-v{ver}-{plat}-{goarch}.exe"
 )
 

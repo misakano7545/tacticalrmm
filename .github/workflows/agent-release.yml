@@ -2,7 +2,7 @@ name: Release agent installers
 
 on:
   push:
-    tags: ["v*.*.*"]
+    tags: ["agent-v*"]
   workflow_dispatch:
 
 permissions:
@@ -11,11 +11,14 @@ permissions:
 jobs:
   windows:
     runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: rmmagent
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version-file: go.mod
+          go-version-file: rmmagent/go.mod
 
       - name: Install Inno Setup
         shell: pwsh
@@ -27,7 +30,7 @@ jobs:
       - name: Build installers
         shell: pwsh
         run: |
-          $ver = $env:GITHUB_REF_NAME -replace '^v', ''
+          $ver = $env:GITHUB_REF_NAME -replace '^agent-v', ''
           foreach ($arch in 'amd64', '386') {
             $env:CGO_ENABLED = '0'
             $env:GOOS = 'windows'
@@ -39,4 +42,4 @@ jobs:
 
       - uses: softprops/action-gh-release@v2
         with:
-          files: tacticalagent-v*.exe
+          files: rmmagent/tacticalagent-v*.exe
