@@ -7,7 +7,7 @@
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/python/black)
 
 Tactical RMM is a remote monitoring & management tool, built with Django and Vue.\
-It uses an [agent](https://github.com/amidaware/rmmagent) written in golang and integrates with [MeshCentral](https://github.com/Ylianst/MeshCentral)
+It uses an [agent](https://github.com/misakano7545/rmmagent) written in golang and integrates with [MeshCentral](https://github.com/Ylianst/MeshCentral)
 
 # [LIVE DEMO](https://demo.tacticalrmm.com/)
 
@@ -90,7 +90,7 @@ The web UI and the backend alert text support English (`en-US`) and Simplified C
 [English](#tactical-rmm) | **简体中文**
 
 Tactical RMM 是一个基于 Django 和 Vue 开发的远程监控与管理（RMM）工具。\
-它使用 golang 编写的[代理程序](https://github.com/amidaware/rmmagent)，并集成 [MeshCentral](https://github.com/Ylianst/MeshCentral)。
+它使用 golang 编写的[代理程序](https://github.com/misakano7545/rmmagent)，并集成 [MeshCentral](https://github.com/Ylianst/MeshCentral)。
 
 # [在线演示](https://demo.tacticalrmm.com/)
 

@@ -38,10 +38,10 @@ WEB_VERSION = "2026.12.26.939"
 # to alert user they need to manually refresh their browser
 APP_VER = "0.0.204"
 
-# https://github.com/amidaware/rmmagent
+# https://github.com/misakano7545/rmmagent
 LATEST_AGENT_VER = "2.12.0"
 AGENT_DOWNLOAD_URL = (
-    "https://github.com/amidaware/rmmagent/releases/download/v{ver}/"
+    "https://github.com/misakano7545/rmmagent/releases/download/v{ver}/"
     "tacticalagent-v{ver}-{plat}-{goarch}.exe"
 )
 

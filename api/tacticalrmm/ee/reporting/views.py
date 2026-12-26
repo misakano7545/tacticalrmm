@@ -560,7 +560,7 @@ class GetAllowedValues(APIView):
 
 
 TEMPLATE_REPO = (
-    "https://raw.githubusercontent.com/amidaware/reporting-templates/master/"
+    "https://raw.githubusercontent.com/misakano7545/reporting-templates/master/"
 )
 
 
