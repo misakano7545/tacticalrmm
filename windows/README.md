@@ -62,9 +62,9 @@ DLL search path for every process that uses the venv.
    run `initial_mesh_setup`.
 8. Frontend: extract the `trmm-web-v*.tar.gz` release into `D:\tactical\www\rmm` and write
    `dist\env-config.js` with `window._env_ = {PROD_URL: "https://<api host>"};`.
-9. nginx: `conf\nginx.conf` with the api / frontend / mesh server blocks (see the file used on the
-   test machine: proxy `api` to `127.0.0.1:8383`, `/ws/` to `127.0.0.1:8383`, `/natsws` to
-   `127.0.0.1:9235`, `mesh` to `127.0.0.1:4430`, frontend root `D:/tactical/www/rmm/dist`).
+9. nginx: copy `windows\nginx.conf` to `nginx\nginx-1.28.0\conf\nginx.conf` and adjust the
+   `D:/tactical` and repo paths plus the `server_name`s (it proxies `api` and `/ws/` to
+   `127.0.0.1:8383`, `/natsws` to `127.0.0.1:9235`, `mesh` to `127.0.0.1:4430`).
 
 ## Run
 
