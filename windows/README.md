@@ -81,6 +81,23 @@ powershell -ExecutionPolicy Bypass -File windows\services.ps1 stop
 Run it from PowerShell directly, or redirect its output to a file; do not pipe it in a shell
 (Windows children inherit the pipe and keep it open).
 
+## IP + HTTP mode (no DNS names, no TLS)
+
+Set `TRMM_LAN` to the server IP and `services.ps1` renders `nginx.ip.conf.template` instead:
+frontend on `:80`, API on `:8001`, MeshCentral on `:8002` (`TRMM_LAN_APP_PORT` /
+`TRMM_LAN_API_PORT` / `TRMM_LAN_MESH_PORT` override them). Then the browser opens
+`http://<ip>/` with no hostnames and no certificate warning.
+
+```powershell
+$env:TRMM_LAN = "192.168.10.252"
+powershell -ExecutionPolicy Bypass -File windows\services.ps1 start
+```
+
+`local_settings.py` must match: `ALLOWED_HOSTS = ["<ip>"]`, `CORS_ORIGIN_WHITELIST = ["http://<ip>"]`,
+`TRMM_PROTO = "http"`, `MESH_SITE = "http://<ip>:8002"`, and the frontend `dist\env-config.js` must
+carry `PROD_URL: "http://<ip>:8001"`. Re-run `manage.py initial_mesh_setup` after changing
+`MESH_SITE`; MeshCentral's `meshcentral-data\config.json` `certUrl` should be `http://<ip>:8002/`.
+
 ## Limitations
 
 - Server web terminal and server side scripts are disabled on Windows.

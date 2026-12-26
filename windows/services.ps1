@@ -75,13 +75,21 @@ function Get-Status([string]$name) {
 }
 
 function Render-Nginx {
-    $tpl = Join-Path $PSScriptRoot "nginx.conf.template"
     $vars = @{
         "@ROOT@"      = ($Root -replace '\\', '/')
         "@REPO@"      = ($Repo -replace '\\', '/')
         "@API_HOST@"  = $(if ($env:TRMM_API_HOST) { $env:TRMM_API_HOST } else { "api.localhost" })
         "@APP_HOST@"  = $(if ($env:TRMM_APP_HOST) { $env:TRMM_APP_HOST } else { "rmm.localhost" })
         "@MESH_HOST@" = $(if ($env:TRMM_MESH_HOST) { $env:TRMM_MESH_HOST } else { "mesh.localhost" })
+    }
+    if ($env:TRMM_LAN) {
+        $tpl = Join-Path $PSScriptRoot "nginx.ip.conf.template"
+        $vars["@LAN_IP@"]    = $env:TRMM_LAN
+        $vars["@APP_PORT@"]  = $(if ($env:TRMM_LAN_APP_PORT) { $env:TRMM_LAN_APP_PORT } else { "80" })
+        $vars["@API_PORT@"]  = $(if ($env:TRMM_LAN_API_PORT) { $env:TRMM_LAN_API_PORT } else { "8001" })
+        $vars["@MESH_PORT@"] = $(if ($env:TRMM_LAN_MESH_PORT) { $env:TRMM_LAN_MESH_PORT } else { "8002" })
+    } else {
+        $tpl = Join-Path $PSScriptRoot "nginx.conf.template"
     }
     $conf = Get-Content $tpl -Raw
     foreach ($k in $vars.Keys) { $conf = $conf.Replace($k, $vars[$k]) }
