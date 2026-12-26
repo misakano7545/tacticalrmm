@@ -559,9 +559,7 @@ class GetAllowedValues(APIView):
         return items
 
 
-TEMPLATE_REPO = (
-    "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/"
-)
+TEMPLATE_REPO = "https://raw.githubusercontent.com/misakano7545/tacticalrmm/develop/reporting-templates/"
 
 
 class SharedTemplatesRepo(APIView):
