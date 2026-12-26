@@ -1,0 +1,36 @@
+name: Build web
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: Build web
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.22.2"
+
+      - run: touch env-config.js
+
+      - name: Install
+        run: npm install
+
+      - name: Build
+        run: npm run build
+
+      - name: Create tarball
+        run: tar -czvf trmm-web-${{github.ref_name}}.tar.gz dist/
+
+      - name: Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: trmm-web-${{github.ref_name}}.tar.gz
