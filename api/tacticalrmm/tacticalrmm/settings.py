@@ -32,7 +32,7 @@ AUTH_USER_MODEL = "accounts.User"
 TRMM_VERSION = "1.6.1"
 
 # https://github.com/amidaware/tacticalrmm-web
-WEB_VERSION = "2026.12.26.939"
+WEB_VERSION = "2026.12.26.2345"
 
 # bump this version everytime vue code is changed
 # to alert user they need to manually refresh their browser
