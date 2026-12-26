@@ -14,7 +14,7 @@ django-filter==25.1
 django-rest-knox==4.2.0
 djangorestframework==3.15.2
 drf-spectacular==0.29.0
-meshctrl==0.1.15
+meshctrl @ git+https://github.com/misakano7545/meshctrl@v0.1.15
 msgpack==1.2.3
 nats-py==2.16.0
 packaging==26.3
