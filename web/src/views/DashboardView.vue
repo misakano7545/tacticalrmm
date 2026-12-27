@@ -1,41 +1,9 @@
 <template>
   <q-page>
-    <div class="row q-px-sm q-pt-sm q-gutter-sm">
-      <q-card flat bordered class="col q-pa-sm">
-        <div class="text-caption text-grey-7">{{ $t("Total Agents") }}</div>
-        <div class="text-h5">
-          {{ dash.serverCount + dash.workstationCount }}
-        </div>
-      </q-card>
-      <q-card flat bordered class="col q-pa-sm">
-        <div class="text-caption text-grey-7">{{ $t("Online") }}</div>
-        <div class="text-h5 text-positive">
-          {{
-            dash.serverCount +
-            dash.workstationCount -
-            dash.serverOfflineCount -
-            dash.workstationOfflineCount
-          }}
-        </div>
-      </q-card>
-      <q-card flat bordered class="col q-pa-sm">
-        <div class="text-caption text-grey-7">{{ $t("Offline") }}</div>
-        <div class="text-h5 text-negative">
-          {{ dash.serverOfflineCount + dash.workstationOfflineCount }}
-        </div>
-      </q-card>
-      <q-card flat bordered class="col q-pa-sm">
-        <div class="text-caption text-grey-7">{{ $t("Servers") }}</div>
-        <div class="text-h5">{{ dash.serverCount }}</div>
-      </q-card>
-      <q-card flat bordered class="col q-pa-sm">
-        <div class="text-caption text-grey-7">{{ $t("Workstations") }}</div>
-        <div class="text-h5">{{ dash.workstationCount }}</div>
-      </q-card>
-    </div>
+    <FileBar />
     <q-splitter
       v-model="clientTreeSplitter"
-      :style="{ height: `${$q.screen.height - 50 - 110}px` }"
+      :style="{ height: `${$q.screen.height - 50 - 40}px` }"
     >
       <template v-slot:before>
         <div
@@ -80,15 +48,7 @@
                   />
                   <div>
                     {{ props.node.label }}
-                    <q-tooltip :delay="600"
-                      >{{ $t("ID: {0}", [props.node.id]) }}<br />{{
-                        $t("Agent Count: {0}", [
-                          props.node.children
-                            ? props.node.client.agent_count
-                            : props.node.site.agent_count,
-                        ])
-                      }}</q-tooltip
-                    >
+                    <q-tooltip :delay="600">{{ $t("ID: {0}", [props.node.id]) }}<br />{{ $t("Agent Count: {0}", [props.node.children ? props.node.client.agent_count : props.node.site.agent_count]) }}</q-tooltip>
                   </div>
 
                   <q-menu context-menu>
@@ -152,9 +112,7 @@
                         <q-item-section side>
                           <q-icon name="cloud_download" />
                         </q-item-section>
-                        <q-item-section>{{
-                          $t("Install Agent")
-                        }}</q-item-section>
+                        <q-item-section>{{ $t("Install Agent") }}</q-item-section>
                       </q-item>
 
                       <q-item
@@ -165,9 +123,9 @@
                         <q-item-section side>
                           <q-icon name="policy" />
                         </q-item-section>
-                        <q-item-section>{{
-                          $t("Assign Automation Policy")
-                        }}</q-item-section>
+                        <q-item-section
+                          >{{ $t("Assign Automation Policy") }}</q-item-section
+                        >
                       </q-item>
 
                       <q-item
@@ -178,18 +136,14 @@
                         <q-item-section side>
                           <q-icon name="error" />
                         </q-item-section>
-                        <q-item-section>{{
-                          $t("Assign Alert Template")
-                        }}</q-item-section>
+                        <q-item-section>{{ $t("Assign Alert Template") }}</q-item-section>
                       </q-item>
 
                       <q-item clickable v-ripple @click="getURLActions">
                         <q-item-section side>
                           <q-icon name="open_in_new" />
                         </q-item-section>
-                        <q-item-section>{{
-                          $t("Run URL Action")
-                        }}</q-item-section>
+                        <q-item-section>{{ $t("Run URL Action") }}</q-item-section>
                         <q-item-section side>
                           <q-icon name="keyboard_arrow_right" />
                         </q-item-section>
@@ -288,11 +242,7 @@
                 align="left"
                 narrow-indicator
               >
-                <q-tab
-                  name="server"
-                  icon="fas fa-server"
-                  :label="$t('Servers')"
-                />
+                <q-tab name="server" icon="fas fa-server" :label="$t('Servers')" />
                 <q-tab
                   name="workstation"
                   icon="computer"
@@ -324,9 +274,7 @@
                   >
                     <q-menu>
                       <q-list dense>
-                        <q-item-label header>{{
-                          $t("Filter Agent Table")
-                        }}</q-item-label>
+                        <q-item-label header>{{ $t("Filter Agent Table") }}</q-item-label>
 
                         <q-item>
                           <q-item-section side>
@@ -334,9 +282,7 @@
                           </q-item-section>
 
                           <q-item-section>
-                            <q-item-label>{{
-                              $t("Checks Failing")
-                            }}</q-item-label>
+                            <q-item-label>{{ $t("Checks Failing") }}</q-item-label>
                           </q-item-section>
                         </q-item>
 
@@ -346,9 +292,7 @@
                           </q-item-section>
 
                           <q-item-section>
-                            <q-item-label>{{
-                              $t("Patches Pending")
-                            }}</q-item-label>
+                            <q-item-label>{{ $t("Patches Pending") }}</q-item-label>
                           </q-item-section>
                         </q-item>
 
@@ -358,9 +302,7 @@
                           </q-item-section>
 
                           <q-item-section>
-                            <q-item-label>{{
-                              $t("Actions Pending")
-                            }}</q-item-label>
+                            <q-item-label>{{ $t("Actions Pending") }}</q-item-label>
                           </q-item-section>
                         </q-item>
 
@@ -370,15 +312,11 @@
                           </q-item-section>
 
                           <q-item-section>
-                            <q-item-label>{{
-                              $t("Reboot Needed")
-                            }}</q-item-label>
+                            <q-item-label>{{ $t("Reboot Needed") }}</q-item-label>
                           </q-item-section>
                         </q-item>
 
-                        <q-item-label header>{{
-                          $t("Availability")
-                        }}</q-item-label>
+                        <q-item-label header>{{ $t("Availability") }}</q-item-label>
 
                         <q-item>
                           <q-item-section side>
@@ -386,9 +324,7 @@
                           </q-item-section>
 
                           <q-item-section>
-                            <q-item-label>{{
-                              $t("Show All Agents")
-                            }}</q-item-label>
+                            <q-item-label>{{ $t("Show All Agents") }}</q-item-label>
                           </q-item-section>
                         </q-item>
 
@@ -401,9 +337,7 @@
                           </q-item-section>
 
                           <q-item-section>
-                            <q-item-label>{{
-                              $t("Show Online Only")
-                            }}</q-item-label>
+                            <q-item-label>{{ $t("Show Online Only") }}</q-item-label>
                           </q-item-section>
                         </q-item>
 
@@ -416,9 +350,7 @@
                           </q-item-section>
 
                           <q-item-section>
-                            <q-item-label>{{
-                              $t("Show Offline Only")
-                            }}</q-item-label>
+                            <q-item-label>{{ $t("Show Offline Only") }}</q-item-label>
                           </q-item-section>
                         </q-item>
 
@@ -431,9 +363,7 @@
                           </q-item-section>
 
                           <q-item-section>
-                            <q-item-label>{{
-                              $t("Show Overdue Only")
-                            }}</q-item-label>
+                            <q-item-label>{{ $t("Show Overdue Only") }}</q-item-label>
                           </q-item-section>
                         </q-item>
 
@@ -446,9 +376,9 @@
                           </q-item-section>
 
                           <q-item-section>
-                            <q-item-label>{{
-                              $t("Show Offline for over 30 days")
-                            }}</q-item-label>
+                            <q-item-label
+                              >{{ $t("Show Offline for over 30 days") }}</q-item-label
+                            >
                           </q-item-section>
                         </q-item>
                       </q-list>
@@ -505,6 +435,7 @@
 import mixins from "@/mixins/mixins";
 import { openURL } from "quasar";
 import { mapState } from "vuex";
+import FileBar from "@/components/FileBar.vue";
 import AgentTable from "@/components/AgentTable.vue";
 import SubTableTabs from "@/components/SubTableTabs.vue";
 import PolicyAdd from "@/components/automation/modals/PolicyAdd.vue";
@@ -515,13 +446,13 @@ import InstallAgent from "@/components/modals/agents/InstallAgent.vue";
 import AlertTemplateAdd from "@/components/modals/alerts/AlertTemplateAdd.vue";
 import IntegrationsContextMenu from "@/components/ui/IntegrationsContextMenu.vue";
 
-import { useDashboardStore } from "@/stores/dashboard";
 import { removeClient, removeSite } from "@/api/clients";
 import { t } from "@/i18n";
 
 export default {
   name: "DashboardView",
   components: {
+    FileBar,
     AgentTable,
     SubTableTabs,
     InstallAgent,
@@ -538,9 +469,6 @@ export default {
     };
   },
   mixins: [mixins],
-  setup() {
-    return { dash: useDashboardStore() };
-  },
   data() {
     return {
       showInstallAgentModal: false,
@@ -774,10 +702,7 @@ export default {
         this.$q
           .dialog({
             title: t("Are you sure?"),
-            message: t("Delete {0}: {1}.", [
-              node.children ? "client" : "site",
-              node.label,
-            ]),
+            message:  t("Delete {0}: {1}.", [node.children ? "client" : "site", node.label]),
             cancel: true,
             ok: { label: t("Delete"), color: "negative" },
           })
@@ -906,10 +831,7 @@ export default {
           .filter((action) => action.action_type === "web")
           .sort((a, b) => a.name.localeCompare(b.name));
         if (this.urlActions.length === 0) {
-          this.notifyWarning(
-            t(
-              "No URL Actions configured. Go to Settings > Global Settings > URL Actions",
-            ),
+          this.notifyWarning(t("No URL Actions configured. Go to Settings > Global Settings > URL Actions"),
           );
         }
       });
