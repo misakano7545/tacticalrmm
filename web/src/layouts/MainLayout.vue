@@ -21,7 +21,11 @@
       >
         <q-icon size="xl" name="warning" />
         <span
-          ><br />{{ $t("Your license is currently inactive, usually due to a payment issue.") }}<br /><br />{{
+          ><br />{{
+            $t(
+              "Your license is currently inactive, usually due to a payment issue.",
+            )
+          }}<br /><br />{{
             $t("To restore access, please update your payment method.")
           }}<br /><br />
           {{
@@ -62,9 +66,9 @@
         >
           <q-tooltip>{{ $t("Back to Dashboard") }}</q-tooltip>
         </q-btn>
-        <q-toolbar-title>{{ $t("Tactical RMM") }}<span class="text-overline q-ml-sm"
-            >v{{ currentTRMMVersion }}</span
-          >
+        <q-toolbar-title
+          >{{ $t("Tactical RMM")
+          }}<span class="text-overline q-ml-sm">v{{ currentTRMMVersion }}</span>
           <!-- update check -->
           <q-chip
             v-if="updateAvailable"
@@ -72,11 +76,9 @@
             :color="dash_warning_color"
             icon="update"
             dense
-            ><a :href="latestReleaseURL" target="_blank"
-              >{{
-                $t("{version} available", { version: `v${latestTRMMVersion}` })
-              }}</a
-            ></q-chip
+            ><a :href="latestReleaseURL" target="_blank">{{
+              $t("{version} available", { version: `v${latestTRMMVersion}` })
+            }}</a></q-chip
           >
           <!-- cert expiring soon check -->
           <q-chip
@@ -93,29 +95,28 @@
           >
         </q-toolbar-title>
         <LocaleSwitcher class="q-mr-sm" />
-        <!-- temp dark mode toggle -->
-        <q-toggle
-          v-model="darkMode"
+        <q-btn
+          dense
+          flat
           class="q-mr-sm"
-          checked-icon="nights_stay"
-          unchecked-icon="wb_sunny"
+          :icon="darkMode ? 'nights_stay' : 'wb_sunny'"
+          @click="darkMode = !darkMode"
         />
         <!-- web terminal button -->
         <q-btn
           v-if="!hosted"
-          label=">_"
+          icon="terminal"
           dense
           flat
           @click="openWebTerm"
           class="q-mr-sm"
-          style="font-size: 16px"
         />
         <!-- Devices Chip -->
         <q-chip class="cursor-pointer">
           <q-avatar size="md" icon="devices" color="primary" />
-          <q-tooltip :delay="600" anchor="top middle" self="top middle"
-            >{{ $t("Agent Count") }}</q-tooltip
-          >
+          <q-tooltip :delay="600" anchor="top middle" self="top middle">{{
+            $t("Agent Count")
+          }}</q-tooltip>
           {{ serverCount + workstationCount }}
           <q-menu>
             <q-list dense>
@@ -126,7 +127,9 @@
                 </q-item-section>
 
                 <q-item-section no-wrap>
-                  <q-item-label>{{ $t("Total: {count}", { count: serverCount }) }}</q-item-label>
+                  <q-item-label>{{
+                    $t("Total: {count}", { count: serverCount })
+                  }}</q-item-label>
                 </q-item-section>
               </q-item>
               <q-item>
@@ -139,7 +142,9 @@
                 </q-item-section>
 
                 <q-item-section no-wrap>
-                  <q-item-label>{{ $t("Offline: {count}", { count: serverOfflineCount }) }}</q-item-label>
+                  <q-item-label>{{
+                    $t("Offline: {count}", { count: serverOfflineCount })
+                  }}</q-item-label>
                 </q-item-section>
               </q-item>
               <q-item-label header>{{ $t("Workstations") }}</q-item-label>
@@ -149,7 +154,9 @@
                 </q-item-section>
 
                 <q-item-section no-wrap>
-                  <q-item-label>{{ $t("Total: {count}", { count: workstationCount }) }}</q-item-label>
+                  <q-item-label>{{
+                    $t("Total: {count}", { count: workstationCount })
+                  }}</q-item-label>
                 </q-item-section>
               </q-item>
               <q-item>
@@ -162,9 +169,9 @@
                 </q-item-section>
 
                 <q-item-section no-wrap>
-                  <q-item-label
-                    >{{ $t("Offline: {count}", { count: workstationOfflineCount }) }}</q-item-label
-                  >
+                  <q-item-label>{{
+                    $t("Offline: {count}", { count: workstationOfflineCount })
+                  }}</q-item-label>
                 </q-item-section>
               </q-item>
             </q-list>
