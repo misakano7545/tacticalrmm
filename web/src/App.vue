@@ -13,7 +13,7 @@ body
   overflow-y: hidden
 
 a
-  color: #1976D2
+  color: #1677ff
 
 .tbl-sticky
   thead tr th
@@ -68,7 +68,7 @@ a
   .q-table__top,
   .q-table__bottom,
   thead tr:first-child th
-    background-color: #f5f4f2
+    background-color: #fafafa
 
 .table-bgcolor-dark
   .q-table__top,

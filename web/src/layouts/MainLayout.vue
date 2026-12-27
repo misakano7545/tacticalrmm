@@ -1,6 +1,6 @@
 <template>
   <q-layout view="hHh lpR fFf">
-    <q-header elevated class="bg-grey-9 text-white">
+    <q-header elevated class="app-header text-white">
       <q-banner
         v-if="needRefresh"
         inline-actions
