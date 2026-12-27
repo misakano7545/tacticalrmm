@@ -1793,5 +1793,8 @@
   "{0}. Some items were not extracted: {1}{2}": "{0}。部分项目未解压：{1}{2}",
   "{0}/{1} GB": "{0}/{1} GB",
   "{0}\\n\\nContinue with the remaining {1} file(s)?": "{0}\\n\\n是否继续处理剩余的 {1} 个文件？",
-  "{version} available": "{version} 可用"
+  "{version} available": "{version} 可用",
+  "Online": "在线",
+  "Offline": "离线",
+  "Devices": "终端"
 }

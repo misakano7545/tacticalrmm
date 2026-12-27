@@ -1,257 +1,230 @@
 <template>
-  <div class="q-pb-sm">
-    <q-bar>
-      <q-btn-group flat>
-        <q-btn size="md" dense no-caps flat :label="$t('File')">
-          <q-menu>
-            <q-list dense style="min-width: 100px">
-              <q-item clickable>
-                <q-item-section>{{ $t("Add") }}</q-item-section>
-                <q-item-section side>
-                  <q-icon name="keyboard_arrow_right" />
-                </q-item-section>
-                <q-menu anchor="top right" self="top left">
-                  <q-list dense style="min-width: 100px">
-                    <q-item clickable v-close-popup @click="showAddClientModal">
-                      <q-item-section>{{ $t("Client") }}</q-item-section>
-                    </q-item>
-                    <q-item clickable v-close-popup @click="showAddSiteModal">
-                      <q-item-section>{{ $t("Site") }}</q-item-section>
-                    </q-item>
-                  </q-list>
-                </q-menu>
-              </q-item>
+  <div>
+    <q-list dense padding>
+      <q-item clickable v-ripple :to="{ name: 'Dashboard' }" exact>
+        <q-item-section avatar>
+          <q-icon name="dashboard" />
+        </q-item-section>
+        <q-item-section>{{ $t("Dashboard") }}</q-item-section>
+      </q-item>
 
-              <q-item clickable v-close-popup @click="showAuditManager">
-                <q-item-section>{{ $t("Audit Log") }}</q-item-section>
-              </q-item>
-              <q-item clickable v-close-popup @click="showDebugLog">
-                <q-item-section>{{ $t("Debug Log") }}</q-item-section>
-              </q-item>
-            </q-list>
-          </q-menu>
-        </q-btn>
-        <!-- view -->
-        <q-btn size="md" dense no-caps flat :label="$t('View')">
-          <q-menu auto-close>
-            <q-list dense style="min-width: 100px">
-              <q-item clickable v-close-popup @click="showPendingActions">
-                <q-item-section>{{ $t("Pending Actions") }}</q-item-section>
-              </q-item>
-            </q-list>
-          </q-menu>
-        </q-btn>
-        <!-- agents -->
-        <q-btn size="md" dense no-caps flat :label="$t('Agents')">
-          <q-menu auto-close>
-            <q-list dense style="min-width: 100px">
-              <q-item clickable v-close-popup @click="showInstallAgent = true">
-                <q-item-section>{{ $t("Install Agent") }}</q-item-section>
-              </q-item>
-              <q-item clickable v-close-popup @click="showDeployments">
-                <q-item-section>{{ $t("Manage Deployments") }}</q-item-section>
-              </q-item>
-              <q-item
-                clickable
-                v-close-popup
-                @click="showUpdateAgentsModal = true"
-              >
-                <q-item-section>{{ $t("Update Agents") }}</q-item-section>
-              </q-item>
-            </q-list>
-          </q-menu>
-        </q-btn>
+      <!-- devices -->
+      <q-item-label header class="nav-header">{{ $t("Devices") }}</q-item-label>
+      <q-item clickable v-ripple @click="showInstallAgent = true">
+        <q-item-section avatar><q-icon name="cloud_download" /></q-item-section>
+        <q-item-section>{{ $t("Install Agent") }}</q-item-section>
+      </q-item>
+      <q-item clickable v-ripple @click="showDeployments">
+        <q-item-section avatar><q-icon name="devices" /></q-item-section>
+        <q-item-section>{{ $t("Manage Deployments") }}</q-item-section>
+      </q-item>
+      <q-item clickable v-ripple @click="showUpdateAgentsModal = true">
+        <q-item-section avatar><q-icon name="system_update" /></q-item-section>
+        <q-item-section>{{ $t("Update Agents") }}</q-item-section>
+      </q-item>
 
-        <!-- settings -->
-        <q-btn size="md" dense no-caps flat :label="$t('Settings')">
-          <q-menu auto-close>
-            <q-list dense style="min-width: 100px">
-              <!-- clients manager -->
-              <q-item clickable v-close-popup @click="showClientsManager">
-                <q-item-section>{{ $t("Clients Manager") }}</q-item-section>
-              </q-item>
-              <!-- script manager -->
-              <q-item clickable v-close-popup @click="showScriptManager">
-                <q-item-section>{{ $t("Script Manager") }}</q-item-section>
-              </q-item>
-              <!-- automation manager -->
-              <q-item clickable v-close-popup @click="showAutomationManager">
-                <q-item-section>{{ $t("Automation Manager") }}</q-item-section>
-              </q-item>
-              <!-- alerts manager -->
-              <q-item clickable v-close-popup @click="showAlertsManager">
-                <q-item-section>{{ $t("Alerts Manager") }}</q-item-section>
-              </q-item>
-              <!-- permissions manager -->
-              <q-item clickable v-close-popup @click="showPermissionsManager">
-                <q-item-section>{{ $t("Permissions Manager") }}</q-item-section>
-              </q-item>
-              <!-- admin manager -->
-              <q-item clickable v-close-popup @click="showAdminManager = true">
-                <q-item-section>{{ $t("User Administration") }}</q-item-section>
-              </q-item>
-              <!-- core settings -->
-              <q-item
-                clickable
-                v-close-popup
-                @click="showEditCoreSettingsModal = true"
-              >
-                <q-item-section>{{ $t("Global Settings") }}</q-item-section>
-              </q-item>
-              <!-- code sign -->
-              <q-item
-                v-if="!hosted"
-                clickable
-                v-close-popup
-                @click="showCodeSign = true"
-              >
-                <q-item-section>{{ $t("Code Signing") }}</q-item-section>
-              </q-item>
-            </q-list>
-          </q-menu>
-        </q-btn>
-        <!-- tools -->
-        <q-btn size="md" dense no-caps flat :label="$t('Tools')">
-          <q-menu auto-close>
-            <q-list dense style="min-width: 100px">
-              <!-- bulk command -->
-              <q-item
-                clickable
-                v-close-popup
-                @click="showBulkAction('command')"
-              >
-                <q-item-section>{{ $t("Bulk Command") }}</q-item-section>
-              </q-item>
-              <!-- bulk script -->
-              <q-item clickable v-close-popup @click="showBulkAction('script')">
-                <q-item-section>{{ $t("Bulk Script") }}</q-item-section>
-              </q-item>
-              <!-- bulk patch management -->
-              <q-item clickable v-close-popup @click="showBulkAction('patch')">
-                <q-item-section>{{ $t("Bulk Patch Management") }}</q-item-section>
-              </q-item>
-              <!-- server maintenance -->
-              <q-item
-                clickable
-                v-close-popup
-                @click="showServerMaintenance = true"
-              >
-                <q-item-section>{{ $t("Server Maintenance") }}</q-item-section>
-              </q-item>
-              <!-- clear cache -->
-              <q-item clickable v-close-popup @click="clearCache">
-                <q-item-section>{{ $t("Clear Cache") }}</q-item-section>
-              </q-item>
-              <!-- bulk recover agents -->
-              <q-item clickable v-close-popup @click="bulkRecoverAgents">
-                <q-item-section>{{ $t("Recover All Agents") }}</q-item-section>
-              </q-item>
-            </q-list>
-          </q-menu>
-        </q-btn>
-        <!-- integrations -->
-        <q-btn size="md" dense no-caps flat :label="$t('Reporting')">
-          <q-menu auto-close>
-            <q-list
-              v-if="
-                $integrations &&
-                $integrations.fileBarIntegrations &&
-                $integrations.fileBarIntegrations.length > 0
-              "
-              dense
-              style="min-width: 100px"
-            >
-              <q-item
-                v-for="integration in $integrations.fileBarIntegrations"
-                :key="integration.name"
-                @click="
-                  integration.type === 'dialog'
-                    ? $q.dialog({ component: integration.component })
-                    : undefined
-                "
-                :to="integration.type === 'route' ? integration.uri : undefined"
-                clickable
-                v-close-popup
-              >
-                <q-item-section>{{ integration.name }}</q-item-section>
-              </q-item>
-            </q-list>
-            <q-list v-else dense style="min-width: 100px">
-              <q-item
-                clickable
-                v-close-popup
-                @click="
-                  notifyWarning(
-                    'Reporting feature requires a Tier 2 or higher sponsorship. Please check the docs for more info.',
-                    10000,
-                  )
-                "
-              >
-                <q-item-section>{{ $t("Reporting Manager") }}</q-item-section>
-              </q-item>
-            </q-list>
-          </q-menu>
-        </q-btn>
-        <!-- help -->
-        <q-btn v-if="!hosted" size="md" dense no-caps flat :label="$t('Help')">
-          <q-menu auto-close>
-            <q-list dense style="min-width: 100px">
-              <q-item clickable v-close-popup @click="openHelp('docs')">
-                <q-item-section>{{ $t("Documentation") }}</q-item-section>
-              </q-item>
-              <q-item clickable v-close-popup @click="openHelp('github')">
-                <q-item-section>{{ $t("GitHub Repo") }}</q-item-section>
-              </q-item>
-              <q-item clickable v-close-popup @click="openHelp('bug')">
-                <q-item-section>{{ $t("Bug Report") }}</q-item-section>
-              </q-item>
-              <q-item clickable v-close-popup @click="openHelp('feature')">
-                <q-item-section>{{ $t("Feature Request") }}</q-item-section>
-              </q-item>
-              <q-item clickable v-close-popup @click="openHelp('discord')">
-                <q-item-section>{{ $t("Join Discord") }}</q-item-section>
-              </q-item>
-            </q-list>
-          </q-menu>
-        </q-btn>
-      </q-btn-group>
-      <q-space />
-      <!-- edit core settings modal -->
-      <q-dialog v-model="showEditCoreSettingsModal">
-        <EditCoreSettings @close="showEditCoreSettingsModal = false" />
-      </q-dialog>
-      <!-- Install Agents -->
-      <div class="q-pa-md q-gutter-sm">
-        <q-dialog v-model="showInstallAgent">
-          <InstallAgent @close="showInstallAgent = false" />
-        </q-dialog>
-      </div>
-      <!-- Update Agents Modal -->
-      <div class="q-pa-md q-gutter-sm">
-        <q-dialog
-          v-model="showUpdateAgentsModal"
-          maximized
-          transition-show="slide-up"
-          transition-hide="slide-down"
+      <!-- tools -->
+      <q-item-label header class="nav-header">{{ $t("Tools") }}</q-item-label>
+      <q-item clickable v-ripple @click="showBulkAction('command')">
+        <q-item-section avatar><q-icon name="terminal" /></q-item-section>
+        <q-item-section>{{ $t("Bulk Command") }}</q-item-section>
+      </q-item>
+      <q-item clickable v-ripple @click="showBulkAction('script')">
+        <q-item-section avatar><q-icon name="code" /></q-item-section>
+        <q-item-section>{{ $t("Bulk Script") }}</q-item-section>
+      </q-item>
+      <q-item clickable v-ripple @click="showBulkAction('patch')">
+        <q-item-section avatar><q-icon name="build" /></q-item-section>
+        <q-item-section>{{ $t("Bulk Patch Management") }}</q-item-section>
+      </q-item>
+      <q-item clickable v-ripple @click="showServerMaintenance = true">
+        <q-item-section avatar
+          ><q-icon name="miscellaneous_services"
+        /></q-item-section>
+        <q-item-section>{{ $t("Server Maintenance") }}</q-item-section>
+      </q-item>
+      <q-item clickable v-ripple @click="clearCache">
+        <q-item-section avatar><q-icon name="delete_sweep" /></q-item-section>
+        <q-item-section>{{ $t("Clear Cache") }}</q-item-section>
+      </q-item>
+      <q-item clickable v-ripple @click="bulkRecoverAgents">
+        <q-item-section avatar><q-icon name="restore" /></q-item-section>
+        <q-item-section>{{ $t("Recover All Agents") }}</q-item-section>
+      </q-item>
+
+      <!-- settings -->
+      <q-item-label header class="nav-header">{{
+        $t("Settings")
+      }}</q-item-label>
+      <q-item clickable v-ripple @click="showClientsManager">
+        <q-item-section avatar><q-icon name="business" /></q-item-section>
+        <q-item-section>{{ $t("Clients Manager") }}</q-item-section>
+      </q-item>
+      <q-item clickable v-ripple @click="showScriptManager">
+        <q-item-section avatar><q-icon name="description" /></q-item-section>
+        <q-item-section>{{ $t("Script Manager") }}</q-item-section>
+      </q-item>
+      <q-item clickable v-ripple @click="showAutomationManager">
+        <q-item-section avatar><q-icon name="autorenew" /></q-item-section>
+        <q-item-section>{{ $t("Automation Manager") }}</q-item-section>
+      </q-item>
+      <q-item clickable v-ripple @click="showAlertsManager">
+        <q-item-section avatar
+          ><q-icon name="notifications_active"
+        /></q-item-section>
+        <q-item-section>{{ $t("Alerts Manager") }}</q-item-section>
+      </q-item>
+      <q-item clickable v-ripple @click="showPermissionsManager">
+        <q-item-section avatar><q-icon name="security" /></q-item-section>
+        <q-item-section>{{ $t("Permissions Manager") }}</q-item-section>
+      </q-item>
+      <q-item clickable v-ripple @click="showAdminManager = true">
+        <q-item-section avatar
+          ><q-icon name="manage_accounts"
+        /></q-item-section>
+        <q-item-section>{{ $t("User Administration") }}</q-item-section>
+      </q-item>
+      <q-item clickable v-ripple @click="showEditCoreSettingsModal = true">
+        <q-item-section avatar><q-icon name="settings" /></q-item-section>
+        <q-item-section>{{ $t("Global Settings") }}</q-item-section>
+      </q-item>
+      <q-item v-if="!hosted" clickable v-ripple @click="showCodeSign = true">
+        <q-item-section avatar><q-icon name="verified" /></q-item-section>
+        <q-item-section>{{ $t("Code Signing") }}</q-item-section>
+      </q-item>
+      <q-item clickable v-ripple @click="showAddClientModal">
+        <q-item-section avatar><q-icon name="add_business" /></q-item-section>
+        <q-item-section>{{ $t("Add") }} {{ $t("Client") }}</q-item-section>
+      </q-item>
+      <q-item clickable v-ripple @click="showAddSiteModal">
+        <q-item-section avatar
+          ><q-icon name="add_location_alt"
+        /></q-item-section>
+        <q-item-section>{{ $t("Add") }} {{ $t("Site") }}</q-item-section>
+      </q-item>
+
+      <!-- reporting -->
+      <q-item-label header class="nav-header">{{
+        $t("Reporting")
+      }}</q-item-label>
+      <template
+        v-if="
+          $integrations &&
+          $integrations.fileBarIntegrations &&
+          $integrations.fileBarIntegrations.length > 0
+        "
+      >
+        <q-item
+          v-for="integration in $integrations.fileBarIntegrations"
+          :key="integration.name"
+          clickable
+          v-ripple
+          @click="
+            integration.type === 'dialog'
+              ? $q.dialog({ component: integration.component })
+              : undefined
+          "
+          :to="integration.type === 'route' ? integration.uri : undefined"
         >
-          <UpdateAgents @close="showUpdateAgentsModal = false" />
-        </q-dialog>
-      </div>
-      <!-- Admin Manager -->
-      <div class="q-pa-md q-gutter-sm">
-        <q-dialog v-model="showAdminManager">
-          <AdminManager @close="showAdminManager = false" />
-        </q-dialog>
-      </div>
-      <!-- Server Maintenance -->
-      <q-dialog v-model="showServerMaintenance">
-        <ServerMaintenance @close="showMaintenance = false" />
+          <q-item-section avatar><q-icon name="insights" /></q-item-section>
+          <q-item-section>{{ integration.name }}</q-item-section>
+        </q-item>
+      </template>
+      <q-item
+        v-else
+        clickable
+        v-ripple
+        @click="
+          notifyWarning(
+            'Reporting feature requires a Tier 2 or higher sponsorship. Please check the docs for more info.',
+            10000,
+          )
+        "
+      >
+        <q-item-section avatar><q-icon name="insights" /></q-item-section>
+        <q-item-section>{{ $t("Reporting Manager") }}</q-item-section>
+      </q-item>
+
+      <!-- logs -->
+      <q-item-label header class="nav-header">{{ $t("Logs") }}</q-item-label>
+      <q-item clickable v-ripple @click="showAuditManager">
+        <q-item-section avatar><q-icon name="history" /></q-item-section>
+        <q-item-section>{{ $t("Audit Log") }}</q-item-section>
+      </q-item>
+      <q-item clickable v-ripple @click="showDebugLog">
+        <q-item-section avatar><q-icon name="bug_report" /></q-item-section>
+        <q-item-section>{{ $t("Debug Log") }}</q-item-section>
+      </q-item>
+      <q-item clickable v-ripple @click="showPendingActions">
+        <q-item-section avatar
+          ><q-icon name="pending_actions"
+        /></q-item-section>
+        <q-item-section>{{ $t("Pending Actions") }}</q-item-section>
+      </q-item>
+
+      <!-- help -->
+      <template v-if="!hosted">
+        <q-item-label header class="nav-header">{{ $t("Help") }}</q-item-label>
+        <q-item clickable v-ripple @click="openHelp('docs')">
+          <q-item-section avatar><q-icon name="menu_book" /></q-item-section>
+          <q-item-section>{{ $t("Documentation") }}</q-item-section>
+        </q-item>
+        <q-item clickable v-ripple @click="openHelp('github')">
+          <q-item-section avatar><q-icon name="code" /></q-item-section>
+          <q-item-section>{{ $t("GitHub Repo") }}</q-item-section>
+        </q-item>
+        <q-item clickable v-ripple @click="openHelp('bug')">
+          <q-item-section avatar
+            ><q-icon name="report_problem"
+          /></q-item-section>
+          <q-item-section>{{ $t("Bug Report") }}</q-item-section>
+        </q-item>
+        <q-item clickable v-ripple @click="openHelp('feature')">
+          <q-item-section avatar><q-icon name="lightbulb" /></q-item-section>
+          <q-item-section>{{ $t("Feature Request") }}</q-item-section>
+        </q-item>
+        <q-item clickable v-ripple @click="openHelp('discord')">
+          <q-item-section avatar><q-icon name="forum" /></q-item-section>
+          <q-item-section>{{ $t("Join Discord") }}</q-item-section>
+        </q-item>
+      </template>
+    </q-list>
+
+    <!-- edit core settings modal -->
+    <q-dialog v-model="showEditCoreSettingsModal">
+      <EditCoreSettings @close="showEditCoreSettingsModal = false" />
+    </q-dialog>
+    <!-- Install Agents -->
+    <div class="q-pa-md q-gutter-sm">
+      <q-dialog v-model="showInstallAgent">
+        <InstallAgent @close="showInstallAgent = false" />
       </q-dialog>
-      <!-- Code Sign -->
-      <q-dialog v-model="showCodeSign">
-        <CodeSign @close="showCodeSign = false" />
+    </div>
+    <!-- Update Agents Modal -->
+    <div class="q-pa-md q-gutter-sm">
+      <q-dialog
+        v-model="showUpdateAgentsModal"
+        maximized
+        transition-show="slide-up"
+        transition-hide="slide-down"
+      >
+        <UpdateAgents @close="showUpdateAgentsModal = false" />
       </q-dialog>
-    </q-bar>
+    </div>
+    <!-- Admin Manager -->
+    <div class="q-pa-md q-gutter-sm">
+      <q-dialog v-model="showAdminManager">
+        <AdminManager @close="showAdminManager = false" />
+      </q-dialog>
+    </div>
+    <!-- Server Maintenance -->
+    <q-dialog v-model="showServerMaintenance">
+      <ServerMaintenance @close="showMaintenance = false" />
+    </q-dialog>
+    <!-- Code Sign -->
+    <q-dialog v-model="showCodeSign">
+      <CodeSign @close="showCodeSign = false" />
+    </q-dialog>
   </div>
 </template>
 
@@ -317,8 +290,9 @@ export default {
       this.$q
         .dialog({
           title: t("Bulk Recover All Agents?"),
-          message:
-            t("This will attempt to reinstall/repair the Tactical and Mesh Agents on all endpoints."),
+          message: t(
+            "This will attempt to reinstall/repair the Tactical and Mesh Agents on all endpoints.",
+          ),
           cancel: true,
         })
         .onOk(() => {
@@ -443,11 +417,16 @@ export default {
         component: DeploymentTable,
       });
     },
-    showReportsManager() {
-      this.$q.dialog({
-        component: ReportsManager,
-      });
-    },
   },
 };
 </script>
+
+<style scoped>
+.nav-header {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8c8c8c;
+  padding-top: 12px;
+}
+</style>

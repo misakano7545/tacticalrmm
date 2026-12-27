@@ -1,6 +1,6 @@
 <template>
   <q-layout view="hHh lpR fFf">
-    <q-header elevated class="bg-grey-9 text-white">
+    <q-header elevated class="bg-primary text-white">
       <q-banner
         v-if="needRefresh"
         inline-actions
@@ -21,7 +21,11 @@
       >
         <q-icon size="xl" name="warning" />
         <span
-          ><br />{{ $t("Your license is currently inactive, usually due to a payment issue.") }}<br /><br />{{
+          ><br />{{
+            $t(
+              "Your license is currently inactive, usually due to a payment issue.",
+            )
+          }}<br /><br />{{
             $t("To restore access, please update your payment method.")
           }}<br /><br />
           {{
@@ -49,6 +53,13 @@
         <q-btn
           dense
           flat
+          icon="menu"
+          class="q-mr-sm"
+          @click="leftDrawerOpen = !leftDrawerOpen"
+        />
+        <q-btn
+          dense
+          flat
           @click="$store.dispatch('refreshDashboard')"
           icon="refresh"
           v-if="$route.name === 'Dashboard'"
@@ -62,9 +73,9 @@
         >
           <q-tooltip>{{ $t("Back to Dashboard") }}</q-tooltip>
         </q-btn>
-        <q-toolbar-title>{{ $t("Tactical RMM") }}<span class="text-overline q-ml-sm"
-            >v{{ currentTRMMVersion }}</span
-          >
+        <q-toolbar-title
+          >{{ $t("Tactical RMM")
+          }}<span class="text-overline q-ml-sm">v{{ currentTRMMVersion }}</span>
           <!-- update check -->
           <q-chip
             v-if="updateAvailable"
@@ -72,11 +83,9 @@
             :color="dash_warning_color"
             icon="update"
             dense
-            ><a :href="latestReleaseURL" target="_blank"
-              >{{
-                $t("{version} available", { version: `v${latestTRMMVersion}` })
-              }}</a
-            ></q-chip
+            ><a :href="latestReleaseURL" target="_blank">{{
+              $t("{version} available", { version: `v${latestTRMMVersion}` })
+            }}</a></q-chip
           >
           <!-- cert expiring soon check -->
           <q-chip
@@ -113,9 +122,9 @@
         <!-- Devices Chip -->
         <q-chip class="cursor-pointer">
           <q-avatar size="md" icon="devices" color="primary" />
-          <q-tooltip :delay="600" anchor="top middle" self="top middle"
-            >{{ $t("Agent Count") }}</q-tooltip
-          >
+          <q-tooltip :delay="600" anchor="top middle" self="top middle">{{
+            $t("Agent Count")
+          }}</q-tooltip>
           {{ serverCount + workstationCount }}
           <q-menu>
             <q-list dense>
@@ -126,7 +135,9 @@
                 </q-item-section>
 
                 <q-item-section no-wrap>
-                  <q-item-label>{{ $t("Total: {count}", { count: serverCount }) }}</q-item-label>
+                  <q-item-label>{{
+                    $t("Total: {count}", { count: serverCount })
+                  }}</q-item-label>
                 </q-item-section>
               </q-item>
               <q-item>
@@ -139,7 +150,9 @@
                 </q-item-section>
 
                 <q-item-section no-wrap>
-                  <q-item-label>{{ $t("Offline: {count}", { count: serverOfflineCount }) }}</q-item-label>
+                  <q-item-label>{{
+                    $t("Offline: {count}", { count: serverOfflineCount })
+                  }}</q-item-label>
                 </q-item-section>
               </q-item>
               <q-item-label header>{{ $t("Workstations") }}</q-item-label>
@@ -149,7 +162,9 @@
                 </q-item-section>
 
                 <q-item-section no-wrap>
-                  <q-item-label>{{ $t("Total: {count}", { count: workstationCount }) }}</q-item-label>
+                  <q-item-label>{{
+                    $t("Total: {count}", { count: workstationCount })
+                  }}</q-item-label>
                 </q-item-section>
               </q-item>
               <q-item>
@@ -162,9 +177,9 @@
                 </q-item-section>
 
                 <q-item-section no-wrap>
-                  <q-item-label
-                    >{{ $t("Offline: {count}", { count: workstationOfflineCount }) }}</q-item-label
-                  >
+                  <q-item-label>{{
+                    $t("Offline: {count}", { count: workstationOfflineCount })
+                  }}</q-item-label>
                 </q-item-section>
               </q-item>
             </q-list>
@@ -220,6 +235,11 @@
         </q-btn-dropdown>
       </q-toolbar>
     </q-header>
+    <q-drawer v-model="leftDrawerOpen" :width="220" bordered>
+      <q-scroll-area class="fit">
+        <FileBar />
+      </q-scroll-area>
+    </q-drawer>
     <q-page-container>
       <router-view />
     </q-page-container>
@@ -243,6 +263,7 @@ import { checkWebTermPerms, openWebTerminal } from "@/api/core";
 
 // ui imports
 import AlertsIcon from "@/components/AlertsIcon.vue";
+import FileBar from "@/components/FileBar.vue";
 import LocaleSwitcher from "@/components/LocaleSwitcher.vue";
 import UserPreferences from "@/components/modals/coresettings/UserPreferences.vue";
 import ResetPass from "@/components/accounts/ResetPass.vue";
@@ -270,6 +291,8 @@ const darkMode = computed({
     $q.dark.set(value);
   },
 });
+
+const leftDrawerOpen = ref(true);
 
 const currentTRMMVersion = computed(() => store.state.currentTRMMVersion);
 const latestTRMMVersion = computed(() => store.state.latestTRMMVersion);
